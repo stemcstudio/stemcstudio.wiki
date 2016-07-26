@@ -51,6 +51,8 @@ The editor supports syntax coloring, undo-redo, search-replace, syntax error hig
 Browsers intentionally sandbox the execution environment by preventing access to the users' file system. This is to prevent malicious scripts downloaded from the web from attacking the users' system. This leaves a browser based IDE with two options for saving a user project. One option is to save the code to a cache in the browser known as local storage. The other is to save the user project source code to the cloud. STEMCstudio does both. When STEMCstudio detects a pause in the users' keystrokes, it saves the code automatically to Local Storage (which is backed up by the file system and thus persists across browser sessions). STEMCstudio also supports on-demand persistence of code to the popular source-code repository nown as GitHub. Code is stored in the form of a Gist. A Gist is a project containing only files and no folders. Code is stored in the users' personal GitHub account and so the user of STENMCstudio has full ownership of their projects and code.
 
 A futher benefit of saving code to the GitHub cloud is the creation of a permanent URL which allows projects to be shared by sharing the URL.  
- 
 
+## Publishing, Searching, and the STEMC arXiv
+
+Having your code safely tucked away in your own GitHub account is all very well, but how can others users search and find your interesting projects? STEMCstudio introduces a publishing paradigm called the STEMC arXiv (the X is to be pronounce like Chi). You may publish your projects to this archive. This means that your project will be indexed based upoin its title, the author name, and keywords, establishing a searchable link to your GitHub Gist project (the archive does not store your project content). 
  
