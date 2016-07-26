@@ -42,4 +42,20 @@ This is the right-addition version of the same `a + b` expression, except that `
 
 Finally, if these special methods don't exist or the invocations are vetoed, the `add` function falls back to simply calling `a + b`. At this point, the JavaScript runtime takes over, possibly coercing the arguments of the `+` operator to `number` before performing the addition.
 
+Operator Overloading exists for both binary operators and unary operators.
+
 ## Binary Operators
+
+The following table summarizes the binary operators, their meaning, and the dunder method.
+
+<table>
+<tr>
+<td>
+`+`
+</td>
+<td>
+addition
+</td>
+<td>`__add__`</td>
+</tr>
+</table>
