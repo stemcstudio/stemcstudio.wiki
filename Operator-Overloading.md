@@ -95,7 +95,9 @@ The following table summarizes the unary operators, their meaning, and the dunde
 </tr>
 </table>
 
-## Example
+## Example Complex number class
+
+The following complex number class implements binary addition and unary minus. 
 
 ```
 export default class Complex {
@@ -113,10 +115,17 @@ export default class Complex {
     }
   }
   __radd__(lhs: number): Complex {
-    return new Complex(lhs + this.x, this.y);
+    if (typeof lhs === 'number') {
+      return new Complex(lhs + this.x, this.y);
+    }
+    else {
+      return void 0;
+    }
   }
   __neg__(): Complex {
     return new Complex(-this.x, -this.y)
   }
 }
 ```
+
+Notice that the dunder methods do not mutate their object instances. This results in expected behavior and is strongly reccommended. In contrast, you may sometimes wish to make mathematical objects mutable. This should only be done in performance critical applications such as graphics where the creation of temporary objects would result in extra work for the JavaScript garbage collector. In general you should make your mathematical objects immutable so that operations do not have side-effects and making it easy to reason about values.
