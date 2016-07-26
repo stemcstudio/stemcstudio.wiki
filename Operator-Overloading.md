@@ -94,3 +94,29 @@ The following table summarizes the unary operators, their meaning, and the dunde
 <td>+</td><td>unary plus</td><td>__pos__</td>
 </tr>
 </table>
+
+## Example
+
+```
+export default class Complex {
+  constructor(public x: number, public y: number) {
+  }
+  __add__(rhs: Complex | number): Complex {
+    if (typeof rhs === 'number') {
+      return new Complex(this.x + rhs, this.y);
+    }
+    else if (rhs instanceof Complex) {
+      return new Complex(this.x + rhs.x, this.y + rhs.y);
+    }
+    else {
+      return void 0;  
+    }
+  }
+  __radd__(lhs: number): Complex {
+    return new Complex(lhs + this.x, this.y);
+  }
+  __neg__(): Complex {
+    return new Complex(-this.x, -this.y)
+  }
+}
+```
