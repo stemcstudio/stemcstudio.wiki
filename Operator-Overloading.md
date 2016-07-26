@@ -51,6 +51,8 @@ The following table summarizes the binary operators, their meaning, and the dund
 <table>
 <tr>
 <td>+</td><td>addition</td><td>__add__</td><td>__radd__</td>
+</tr>
+<tr>
 <td>-</td><td>subtraction</td><td>__sub__</td><td>__rsub__</td>
 </tr>
 </table>
