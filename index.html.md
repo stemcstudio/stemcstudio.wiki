@@ -47,3 +47,43 @@ In STEMCstudio, you get to control where your code should be inserted into the H
 <td>CODE-MARKER</td><td>Files with a ts extension</td>
 </tr>
 </table>
+
+### SHADERS-MARKER
+
+Suppose that you are writing a custom GLSL shader with the filename `vs.glsl` and contents:
+
+```
+attribute vec3 aPosition;
+attribute vec3 aColor;
+uniform mat4 uModel;
+uniform mat4 uProjection;
+uniform mat4 uView;
+varying highp vec4 vColor;
+
+void main(void) {
+  gl_Position = uProjection * uView * uModel * vec4(aPosition, 1.0);
+  vColor = vec4(aColor, 1.0);
+}   
+```
+
+This will be inserted as a `script` tag as follows:
+
+```
+<script id='vs' type='x-shader/x-vertex'>
+attribute vec3 aPosition;
+attribute vec3 aColor;
+uniform mat4 uModel;
+uniform mat4 uProjection;
+uniform mat4 uView;
+varying highp vec4 vColor;
+
+void main(void) {
+  gl_Position = uProjection * uView * uModel * vec4(aPosition, 1.0);
+  vColor = vec4(aColor, 1.0);
+}   
+</script>
+```
+
+Notice that the part of the filename before the prefix becomes the identier of the script tag.
+
+The `type` attribute of the script tag is determined by looking for the `gl_Position` or `gl_FragColor` in the content of the GLSL file. The corresponding type values ae `x-shader/x-vertex` and `x-shader/x-fragment`. These values are merely convention. The `type` attribute exists to prevent the browser from trying to interpret the script tag contents as JavaScript.
