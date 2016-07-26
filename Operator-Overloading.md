@@ -46,16 +46,11 @@ Operator Overloading exists for both binary operators and unary operators.
 
 ## Binary Operators
 
-The following table summarizes the binary operators, their meaning, and the dunder method.
+The following table summarizes the binary operators, their meaning, and the dunder methods.
 
 <table>
 <tr>
-<td>
-`+`
-</td>
-<td>
-addition
-</td>
-<td>`__add__`</td>
+<td>+</td><td>addition</td><td>__add__</td><td>__radd__</td>
+<td>-</td><td>subtraction</td><td>__sub__</td><td>__rsub__</td>
 </tr>
 </table>
