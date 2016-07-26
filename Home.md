@@ -24,10 +24,22 @@ In STEMCstudio, the TypeScript compiler transpiles the program source code into 
 
 STEMCstudio recognizes the importance of Geometric Algebra as the foundation for coordinate-free computation and meets the challenge of natural operator syntax by employing optional operator overloading. Operator overloading is achieved by a post-processing step that runs after TypeScript to JavaScript transpilation. In this post-processing step, operator syntax is converted to function calls on special class methods. This post-processing step also respects the mathematical conventions that have been adopted for operator precedence (relative strength of operator binding to operands) allowing parenthesis to be dropped and so avoiding cluttered notation. Operator overloading may be enabled in user-defined classes.
 
-## 2D and 3D Graphics and the EIGHT library
+## 3D Graphics and the EIGHT library
 
 One advantage of a programming tool for browser-based applications is that users have access to the parallel processing power and flexibility of a programmable Graphics Processing Unit (GPU) pipeline. In the browser, this graphics API has the name WebGL and is now supported in most major browsers including Google Chrome (recommended for STEMCstudio), Firefox, Safari, and Internet Explorer 11.
 
-STEMCstudio supports both close-to-the-metal programming directly against the WebGL API (with TypeScript IDE support) as well as a layered API that integrates with Geometric Algebra through the open-source EIGHT library. At the highest level of abstraction, the EIGHT library provides off-the-shelf mathematical shapes such as cubes, spheres, cones and cylinders, parameterized surfaces and curves, arrows and basis representations. 
+STEMCstudio supports both close-to-the-metal programming directly against the WebGL API (with TypeScript IDE support) as well as a layered API that integrates with Geometric Algebra through the open-source EIGHT library. At the highest level of abstraction, the EIGHT library provides off-the-shelf mathematical shapes such as cubes, spheres, cones and cylinders, parameterized surfaces and curves, arrows and basis representations. These high-level abstarctions are useful for Physics simulations and demonstrations. At the lowest level, but just above the raw WebGL API, EIGHT provides convenient and very flexible access to the graphics pipeline. This is useful for geometric explorations of translations, rotations, and scaling.
+
+It should be noted that the programmable nature of the WebGL pipeline makes it possible to use WebGL for 2D as well as 3D applications.
+
+## 2D Graphics and the HTML5 Canvas
+
+The document object model (DOM) has the HTML5 canvas (HTMLCanvasElement) which may be used for either WebGL or for 2D applications directly. The canvas API is particularly well suited to plotting, labeling, keyboard and mouse manipulation. STEMCstudio incorporates the following popular APIs that use the the canvas API or Scalable Vector Graphics (SVG) for 2D graphics:
+
+1. JSXGraph: 2D Euclidean graphics similar to Geogebra except that user can directly script the behavior.
+2. Plotly: Various data graphing.
+3. d3: Dynamic Data Driven documents.
+
+ 
 
  
