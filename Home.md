@@ -1,4 +1,4 @@
-# STEMCstudio
+# STEMCstudio User Guide and Wiki
 
 Welcome to the STEMCstudio wiki!
 
