@@ -67,4 +67,10 @@ The following table summarizes the binary operators, their meaning, and the dund
 <tr>
 <td>>></td><td>right contraction</td><td>__rco__</td><td>__rrco__</td>
 </tr>
+<tr>
+<td>|</td><td>scalar product</td><td>__scp__</td><td>__rscp__</td>
+</tr>
+<tr>
+<td>^</td><td>exterior product</td><td>__ext__</td><td>__rext__</td>
+</tr>
 </table>
