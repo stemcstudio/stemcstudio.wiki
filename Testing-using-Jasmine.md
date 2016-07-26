@@ -1,0 +1,128 @@
+# Testing using Jasmine
+
+## Overview
+
+Automated testing at various levels is an important feature of software projects. It can be used as both an assurance that the software is functioning correctly as well as the basis of a methodology for development. In the context of STEMCstudio, automated tests can also provide a rubrik for student learning.
+
+## How it Works
+
+## Recipie
+
+Suppose you have a simple `Vector` class that you want to test in a file called `Vector.ts`.
+
+```
+export default class Vector {
+    constructor(public x: number, public y: number) {
+    }
+    get magnitude(): number {
+        return Math.sqrt(this.x * this.x + this.y * this.y)
+    }
+}
+```
+
+You would write some Jasmine tests and, by convention, put them in a companion file called `Vector.spec.ts`:
+
+```
+import Vector from './Vector'
+
+export default function() {
+    describe("constructor", function() {
+        it("should initialize coordinates", function() {
+            const v = new Vector(2, 3)
+            expect(v).toBeDefined()
+            expect(v.x).toBe(2)
+            expect(v.y).toBe(3)
+        })
+    })
+    describe("magnitude (3, 4)", function() {
+        it("should be 5", function() {
+            const v = new Vector(3, 4)
+            expect(v.magnitude).toBe(5)
+        })
+    })
+    describe("magnitude (5, 12)", function() {
+        it("should be 13", function() {
+            pending("Demonstration of how to mark a specification as pending.")
+            const v = new Vector(5, 12)
+            expect(v.magnitude).toBe(13)
+        })
+    })
+}
+```
+
+Notice how this file pulls in the `Vector` class as the default export from the `Vector` module. There is no need to import Jasmine. Jasmine is available in the global scope providing you have selected it as a dependency in your project `Settings` dialog.
+
+You now need a way to execute your tests.
+
+Create an HTML file called `tests.html`:
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- STYLES-MARKER -->
+    <style>
+    /* STYLE-MARKER */
+    </style>
+    <script src='https://jspm.io/system.js'></script>
+    <!-- SCRIPTS-MARKER -->
+  </head>
+  <body>
+    <script>
+    // CODE-MARKER
+    </script>
+    <script>
+        System.import('./tests.js')
+    </script>
+  </body>
+</html>
+```
+
+The only real difference between this file and your typical `index.html` is that it loads and bootstraps a different script file (`tests.ts` which is transpiled to `tests.js`).
+
+The `tests.ts` is your testing harness. It contains some incantations that I won't explain here and are best understood, IMHO, by digging into the Jasmine code. 
+
+```
+import Vector from './Vector.spec'
+
+window['jasmine'] = jasmineRequire.core(jasmineRequire)
+
+jasmineRequire.html(window['jasmine'])
+
+const env = jasmine.getEnv()
+
+const jasmineInterface = jasmineRequire.interface(window['jasmine'], env)
+
+extend(window, jasmineInterface)
+
+const htmlReporter = new jasmine.HtmlReporter({
+  env: env,
+  getContainer: function() { return document.body },
+  createElement: function() { return document.createElement.apply(document, arguments) },
+  createTextNode: function() { return document.createTextNode.apply(document, arguments) },
+  timer: new jasmine.Timer()
+})
+
+env.addReporter(htmlReporter)
+
+DomReady.ready(function() {
+  htmlReporter.initialize()
+  describe("Vector", Vector)
+  env.execute()
+})
+
+/*
+ * Helper function for extending the properties on objects.
+ */
+export default function extend<T>(destination: T, source: any): T {
+    for (let property in source) {
+        destination[property] = source[property]
+    }
+    return destination
+}
+```
+
+Most of this file is boilerplate that never changes. The only customization points are the imports at the top and the `describe("Vector", Vector);` line. If you want to test other modules, simply import the appropriate specification file at the top and add an appropriate `describe("Foo", Foo)` call.
+
+Once you have added the `tests.html` file, you will be able to select it in the toolbar and execute your tests.
+
