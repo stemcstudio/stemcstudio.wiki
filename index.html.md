@@ -87,3 +87,23 @@ void main(void) {
 Notice that the part of the filename before the prefix becomes the identier of the script tag.
 
 The `type` attribute of the script tag is determined by looking for the `gl_Position` or `gl_FragColor` in the content of the GLSL file. The corresponding type values ae `x-shader/x-vertex` and `x-shader/x-fragment`. These values are merely convention. The `type` attribute exists to prevent the browser from trying to interpret the script tag contents as JavaScript.
+
+### CODE-MARKER
+
+Source files are transpiled by the TypeScript compiler into `System.register` format.
+
+The script tag
+
+```
+<script src="https://jspm.io/system.js"></script>
+```
+
+in the `head` tag loads the `System` loader, instantiating a global variable called `System`.
+
+The script tag
+
+```
+<script>System.import('./script.js')</script>
+```
+
+in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension.
