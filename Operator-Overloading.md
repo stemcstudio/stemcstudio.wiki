@@ -55,4 +55,16 @@ The following table summarizes the binary operators, their meaning, and the dund
 <tr>
 <td>-</td><td>subtraction</td><td>__sub__</td><td>__rsub__</td>
 </tr>
+<tr>
+<td>*</td><td>multiplication</td><td>__mul__</td><td>__rmul__</td>
+</tr>
+<tr>
+<td>/</td><td>division</td><td>__div__</td><td>__rdiv__</td>
+</tr>
+<tr>
+<td><<</td><td>left contraction</td><td>__lco__</td><td>__rlco__</td>
+</tr>
+<tr>
+<td>>></td><td>right contraction</td><td>__rco__</td><td>__rrco__</td>
+</tr>
 </table>
