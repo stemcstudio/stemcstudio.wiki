@@ -37,7 +37,7 @@ STEMCstudio has two dialogs that affect the contents of the `package.json` file.
 
 This dialog is found on the workspace page and affects the **description**, **author**, and **keywords** properties in the `package.json` file. These properties are used in constructing the search index when your project is published.
 
-## Setting Dialog
+## Settings Dialog
 
 This dialog is found on the workspace page and affects the **name**, **dependencies**, and **operatorOverloading** properties.
 
@@ -46,7 +46,7 @@ This dialog is found on the workspace page and affects the **name**, **dependenc
 ```
 {
   /**
-   * The package name should be lower-case-and-hypen-separated
+   * The package name should be lower-case-and-hyphen-separated
    */
   name: string,
   /**
