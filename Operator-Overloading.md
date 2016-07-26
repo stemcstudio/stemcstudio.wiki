@@ -62,16 +62,16 @@ The following table summarizes the binary operators, their meaning, and the dund
 <td>/</td><td>division</td><td>__div__</td><td>__rdiv__</td>
 </tr>
 <tr>
-<td><<</td><td>left contraction</td><td>__lco__</td><td>__rlco__</td>
+<td><<</td><td>left contraction</td><td>__lshift__</td><td>__rlshift__</td>
 </tr>
 <tr>
-<td>>></td><td>right contraction</td><td>__rco__</td><td>__rrco__</td>
+<td>>></td><td>right contraction</td><td>__rshift__</td><td>__rrshift__</td>
 </tr>
 <tr>
-<td>|</td><td>scalar product</td><td>__scp__</td><td>__rscp__</td>
+<td>|</td><td>scalar product</td><td>__vbar__</td><td>__rvbar__</td>
 </tr>
 <tr>
-<td>^</td><td>exterior product</td><td>__ext__</td><td>__rext__</td>
+<td>^</td><td>exterior product</td><td>__wedge__</td><td>__rwedge__</td>
 </tr>
 </table>
 
@@ -85,7 +85,7 @@ The following table summarizes the unary operators, their meaning, and the dunde
 <td>~</td><td>reversion</td><td>__tilde__</td>
 </tr>
 <tr>
-<td>!</td><td>inverse</td><td>__inv__</td>
+<td>!</td><td>inverse</td><td>__bang__</td>
 </tr>
 <tr>
 <td>-</td><td>unary minus</td><td>__neg__</td>
