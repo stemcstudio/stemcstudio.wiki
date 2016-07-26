@@ -40,6 +40,17 @@ The document object model (DOM) has the HTML5 canvas (HTMLCanvasElement) which m
 2. Plotly: Various data graphing.
 3. d3: Dynamic Data Driven documents.
 
+## Editor
+
+The STEMCstudio editor is based upon the powerful and popular HTML-based multi-language editor known as ACE.
+
+The editor supports syntax coloring, undo-redo, search-replace, syntax error highlighting (HTML, TypeScript, GLSL), line numbering, and code folding.
+
+## Source Code Management
+
+Browsers intentionally sandbox the execution environment by preventing access to the users' file system. This is to prevent malicious scripts downloaded from the web from attacking the users' system. This leaves a browser based IDE with two options for saving a user project. One option is to save the code to a cache in the browser known as local storage. The other is to save the user project source code to the cloud. STEMCstudio does both. When STEMCstudio detects a pause in the users' keystrokes, it saves the code automatically to Local Storage (which is backed up by the file system and thus persists across browser sessions). STEMCstudio also supports on-demand persistence of code to the popular source-code repository nown as GitHub. Code is stored in the form of a Gist. A Gist is a project containing only files and no folders. Code is stored in the users' personal GitHub account and so the user of STENMCstudio has full ownership of their projects and code.
+
+A futher benefit of saving code to the GitHub cloud is the creation of a permanent URL which allows projects to be shared by sharing the URL.  
  
 
  
