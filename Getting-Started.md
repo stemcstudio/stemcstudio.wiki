@@ -1,5 +1,11 @@
 # Getting Started
 
+## Browser of Choice
+
+If you are so impatient that you aren't going to read any further then remember one thing:
+
+**Use Google Chrome** as your browser for STEMCstudio.
+
 ## Keep Calm and Dont Panic
 
 Rome wasn't built in a day! One of the biggest lessons from professional programming is that you can't know everything or keep up with everything. For some people this can be extremely scarey. So you just have to get started, trust that you will get better, and accept that not knowing everything is OK.
