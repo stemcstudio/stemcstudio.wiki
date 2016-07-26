@@ -107,3 +107,9 @@ The script tag
 ```
 
 in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension.
+
+## Other HTML Files
+
+You may have multiple HTML files in your project. Each file will be considered to be a possible entry-point to an application. STEMCstudio lets you pick which HTML file you would like to load in the output window.
+
+The `index.html` file is considered to be the *default* application for your STEMCstudio project.
