@@ -19,3 +19,15 @@ STEMCstudio programs are defined using the standard browser languages of JavaScr
 TypeScript was developed to reduce the cognitive load when scaling up programs in size and complexity. While research programs in education tend to be fairly small, the same benefits are accrued. In addition, TypeScript facilitates the so-called Intelligent Development Environment by allowing code completion, context-sensitive help, and semantic error checking. These features have benefits in an educational and research environment because they allow the user to stay focussed on the task at hand and minimize the time spent being side-tracked by simple typing mistakes.
 
 In STEMCstudio, the TypeScript compiler transpiles the program source code into JavaScript in a background thread which enables the code to be executed in the browser. This architecture allows STEMCstudio to run on inexpensive Chromebook computers.
+
+## Mathematical Notation and Geometric Algebra
+
+STEMCstudio recognizes the importance of Geometric Algebra as the foundation for coordinate-free computation and meets the challenge of natural operator syntax by employing optional operator overloading. Operator overloading is achieved by a post-processing step that runs after TypeScript to JavaScript transpilation. In this post-processing step, operator syntax is converted to function calls on special class methods. This post-processing step also respects the mathematical conventions that have been adopted for operator precedence (relative strength of operator binding to operands) allowing parenthesis to be dropped and so avoiding cluttered notation. Operator overloading may be enabled in user-defined classes.
+
+## 2D and 3D Graphics and the EIGHT library
+
+One advantage of a programming tool for browser-based applications is that users have access to the parallel processing power and flexibility of a programmable Graphics Processing Unit (GPU) pipeline. In the browser, this graphics API has the name WebGL and is now supported in most major browsers including Google Chrome (recommended for STEMCstudio), Firefox, Safari, and Internet Explorer 11.
+
+STEMCstudio supports both close-to-the-metal programming directly against the WebGL API (with TypeScript IDE support) as well as a layered API that integrates with Geometric Algebra through the open-source EIGHT library. At the highest level of abstraction, the EIGHT library provides off-the-shelf mathematical shapes such as cubes, spheres, cones and cylinders, parameterized surfaces and curves, arrows and basis representations. 
+
+ 
