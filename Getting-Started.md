@@ -16,7 +16,9 @@ Then try creating your own projects.
 
 ## Resources
 
-There are plenty of resources on the Web. Chances are that someone else in the world has written about what you are interestred in or encountered the same problems. Make use of the Web! Use several sources to ensure that uncurated material is accurate and try to find an authorative source that suits your style of learning. 
+Do take advantage of this User Guide. I've tried to keep it short, to the point, and useful.
+
+There are also plenty of resources on the Web. Chances are that someone else in the world has written about what you are interestred in or encountered the same problem. Use several sources to ensure that uncurated material is accurate and try to find an authorative source that suits your style of learning. 
 
 ## How to create a New Project
 
