@@ -4,7 +4,7 @@
 
 If you are so impatient that you aren't going to read any further then remember one thing:
 
-*Use Google Chrome as your browser for STEMCstudio*
+*Use Google Chrome as your browser for STEMCstudio.*
 
 ## Keep Calm and Dont Panic
 
