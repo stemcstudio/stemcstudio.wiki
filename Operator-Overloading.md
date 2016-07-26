@@ -14,13 +14,32 @@ STEMCstudio recognizes a wide range of operators for overloading, and by using a
 
 ## Code transformation for Operator Overloading
 
-In STEMCstudio, a special transformation step takes place after the TypeScript code has been transpiled to JavaScript. This step replaces operators by function calls that inspect their arguments for special dunder (double underscore) methods on objects.
-
-Suppose that we have the following code:
+In STEMCstudio, a special transformation step takes place after the TypeScript code has been transpiled to JavaScript. This step replaces operators by function calls that inspect their arguments for special dunder (double underscore) methods on objects. For example, suppose that we have the following TypeScript code:
 
 ```
 a + b
 ```
-If the appropriate argument is an object and if the method is present, then the method is called. The method may veto the call (effectively saying that it cannot perform the action) by returning `undefined` (or `void 0`).
+
+This code would be transformed to:
+
+```
+add(a, b)
+```
+
+The `add` function takes two arguments `a`, and `b`. `add` is a standard function built into a library that is included by STEMCstudio if Operator Overloading is requested. The `add` function looks to see if `a` is an object and whether it has the special dunder method `__add__`. If so the `add` function executes the code:
+
+```
+a.__add__(b)
+```  
+
+The `__add__` method may veto the call (effectively saying that it cannot perform the action) by returning `undefined` (or `void 0`). If the method invocation is not vetoed and a result is returned then this is the result of `a + b`. If the method invocation is vetoed then the `add` function will try:
+
+```
+b.__radd__(a)
+```
+
+This is the right-addition version of the same `a + b` expression, except that `b` gets a chance to handle the execution. This left or right handed invocation of addition makes sense when you consider that one type may know about another but not the other way around.
+
+Finally, if these special methods don't exist or the invocations are vetoed, the `add` function falls back to simply calling `a + b`. At this point, the JavaScript runtime takes over, possibly coercing the arguments of the `+` operator to `number` before performing the addition.
 
 ## Binary Operators
