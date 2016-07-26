@@ -74,3 +74,23 @@ The following table summarizes the binary operators, their meaning, and the dund
 <td>^</td><td>exterior product</td><td>__ext__</td><td>__rext__</td>
 </tr>
 </table>
+
+
+## Unary Operators
+
+The following table summarizes the unary operators, their meaning, and the dunder method.
+
+<table>
+<tr>
+<td>~</td><td>reversion</td><td>__tilde__</td>
+</tr>
+<tr>
+<td>!</td><td>inverse</td><td>__inv__</td>
+</tr>
+<tr>
+<td>-</td><td>unary minus</td><td>__neg__</td>
+</tr>
+<tr>
+<td>+</td><td>unary plus</td><td>__pos__</td>
+</tr>
+</table>
