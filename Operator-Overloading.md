@@ -95,6 +95,10 @@ The following table summarizes the unary operators, their meaning, and the dunde
 </tr>
 </table>
 
+## Operator Precedence
+
+When Operator Overloading is enabled in STEMCstudio, the precedence of operators is adjusted to conform to the norms for geometric algebra. In particular, the contraction operators and scalar product bind to their arguments the most tightly. The exterior or wedge product binds less tightly but more tightly than multiplication. As always, multiplication binds more tightly than addition. If in doubt, or the expression is esoteric, use parenthesis. However, as in mathematics notation, precedence rules exist to make mathematical expressions more readable.
+
 ## Example Complex number class
 
 The following complex number class implements binary addition and unary minus. 
