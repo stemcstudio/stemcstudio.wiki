@@ -128,4 +128,6 @@ export default class Complex {
 }
 ```
 
-Notice that the dunder methods do not mutate their object instances. This results in expected behavior and is strongly reccommended. In contrast, you may sometimes wish to make mathematical objects mutable. This should only be done in performance critical applications such as graphics where the creation of temporary objects would result in extra work for the JavaScript garbage collector. In general you should make your mathematical objects immutable so that operations do not have side-effects and making it easy to reason about values.
+Notice that the dunder methods do not mutate their object instance (`this`). This results in expected behavior and is strongly recommended. In contrast, you may sometimes wish to make mathematical objects mutable. This should only be done in performance critical applications such as graphics where the creation of temporary objects would result in extra work for the JavaScript garbage collector. Even in such cases, the dunder methods should not mutate, but you may define non-dunder custom methods that do.
+
+In general you should make your mathematical objects immutable so that operations do not have side-effects and make it easy to reason about values.
