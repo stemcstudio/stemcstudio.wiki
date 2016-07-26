@@ -55,4 +55,7 @@ A futher benefit of saving code to the GitHub cloud is the creation of a permane
 ## Publishing, Searching, and the STEMC arXiv
 
 Having your code safely tucked away in your own GitHub account is all very well, but how can others users search and find your interesting projects? STEMCstudio introduces a publishing paradigm called the STEMC arXiv (the X is to be pronounce like Chi). You may publish your projects to this archive. This means that your project will be indexed based upoin its title, the author name, and keywords, establishing a searchable link to your GitHub Gist project (the archive does not store your project content). 
- 
+
+## Age 10 to 100+
+
+The standards-based nature of STEMCstudio and the use of contemporary programming tools makes it meaningless to assign a narrow age range for prospective users. Certainly, the use of JavaScript (or TypeScript) sets a lower age bound. The proliferation of coding camps for youngsters suggests that JavaScript may provide a suitable recreational introduction to a "serious" language for a 10-year-old. However, just as JavaScript is used by software professionals, STEMCstudio should present few limitations in a higher educational setting. With this spectrum of ages in mind, combined with it STEMCstudios' flexibility, STEMCstudio may be used on a continuum of computer-integrated learning of mathematics and the sciences.  
