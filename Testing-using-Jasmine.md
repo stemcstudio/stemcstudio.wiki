@@ -2,9 +2,11 @@
 
 ## Overview
 
-Automated testing at various levels is an important feature of software projects. It can be used as both an assurance that the software is functioning correctly as well as the basis of a methodology for development. In the context of STEMCstudio, automated tests can also provide a rubrik for student learning.
+Automated testing at various levels is an important feature of software projects. It can be used as both an assurance that the software is functioning correctly as well as the basis of a methodology for development. These methodologies are variously called Test Driven Development (TDD) or Behavior Driven Development (BDD) depending upon how the tests are written and what they test. In the context of STEMCstudio, automated tests can also provide a rubrik for student learning.
 
 ## How it Works
+
+You write a *specification* that describes how you code should work. This specification is usually written using a framework (e.g. Jasmine, Mocha, ...) that provides a convenient way to express your tests. Some form of *test runner* is then used to execute your tests and report the results.
 
 ## Recipie
 
@@ -50,9 +52,9 @@ export default function() {
 }
 ```
 
-Notice how this file pulls in the `Vector` class as the default export from the `Vector` module. There is no need to import Jasmine. Jasmine is available in the global scope providing you have selected it as a dependency in your project `Settings` dialog.
+Notice how this file pulls in the `Vector` class as the default export from the `Vector` module. There is no need to import Jasmine. Jasmine is available in the global scope providing you have selected it as a dependency in your project `Settings` dialog. Notice also that I have architected this file to export an anonymous function that is going to be called by the *test runner*.
 
-You now need a way to execute your tests.
+You now need a way to execute your tests, a *test runner*. In STEMCstudio we keep this really simple by making a new application in the same STEMCstudio project.
 
 Create an HTML file called `tests.html`:
 
@@ -123,6 +125,8 @@ export default function extend<T>(destination: T, source: any): T {
 ```
 
 Most of this file is boilerplate that never changes. The only customization points are the imports at the top and the `describe("Vector", Vector);` line. If you want to test other modules, simply import the appropriate specification file at the top and add an appropriate `describe("Foo", Foo)` call.
+
+Be sure to include `DomReady` as a dependency in the `Settings` dialog for your project.
 
 Once you have added the `tests.html` file, you will be able to select it in the toolbar and execute your tests.
 
