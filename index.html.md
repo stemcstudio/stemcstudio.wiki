@@ -8,7 +8,7 @@ The `index.html` file is a critical artifact in your STEMCstudio project. The `i
 
 The following code shows a typical `index.html` file in a STEMCstudio project.
 
-```
+```html
 <!doctype html>
 <html>
 <head>
@@ -52,7 +52,7 @@ In STEMCstudio, you get to control where your code should be inserted into the H
 
 Suppose that you are writing a custom GLSL shader with the filename `vs.glsl` and contents:
 
-```
+```glsl
 attribute vec3 aPosition;
 attribute vec3 aColor;
 uniform mat4 uModel;
@@ -68,7 +68,7 @@ void main(void) {
 
 This will be inserted as a `script` tag as follows:
 
-```
+```html
 <script id='vs' type='x-shader/x-vertex'>
 attribute vec3 aPosition;
 attribute vec3 aColor;
@@ -94,7 +94,7 @@ Source files are transpiled by the TypeScript compiler into `System.register` fo
 
 The script tag
 
-```
+```html
 <script src="https://jspm.io/system.js"></script>
 ```
 
@@ -102,7 +102,7 @@ in the `head` tag loads the `System` loader, instantiating a global variable cal
 
 The script tag
 
-```
+```html
 <script>System.import('./script.js')</script>
 ```
 
