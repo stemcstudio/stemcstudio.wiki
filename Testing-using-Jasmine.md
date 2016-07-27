@@ -12,7 +12,7 @@ You write a *specification* that describes how you code should work. This specif
 
 Suppose you have a simple `Vector` class that you want to test in a file called `Vector.ts`.
 
-```
+```typescript
 export default class Vector {
     constructor(public x: number, public y: number) {
     }
@@ -24,7 +24,7 @@ export default class Vector {
 
 You would write some Jasmine tests and, by convention, put them in a companion file called `Vector.spec.ts`:
 
-```
+```typescript
 import Vector from './Vector'
 
 export default function() {
@@ -58,7 +58,7 @@ You now need a way to execute your tests, a *test runner*. In STEMCstudio we kee
 
 Create an HTML file called `tests.html`:
 
-```
+```html
 <!DOCTYPE html>
 <html>
   <head>
@@ -84,7 +84,7 @@ The only real difference between this file and your typical `index.html` is that
 
 The `tests.ts` is your testing harness. It contains some incantations that I won't explain here and are best understood, IMHO, by digging into the Jasmine code. 
 
-```
+```typescript
 import Vector from './Vector.spec'
 
 window['jasmine'] = jasmineRequire.core(jasmineRequire)
