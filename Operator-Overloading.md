@@ -16,25 +16,25 @@ STEMCstudio recognizes a wide range of operators for overloading, and by using a
 
 In STEMCstudio, a special transformation step takes place after the TypeScript code has been transpiled to JavaScript. This step replaces operators by function calls that inspect their arguments for special dunder (double underscore) methods on objects. For example, suppose that we have the following TypeScript code:
 
-```
+```javascript
 a + b
 ```
 
 This code would be transformed to:
 
-```
+```javascript
 add(a, b)
 ```
 
 The `add` function takes two arguments `a`, and `b`. `add` is a standard function built into a library that is included by STEMCstudio if Operator Overloading is requested. The `add` function looks to see if `a` is an object and whether it has the special dunder method `__add__`. If so the `add` function executes the code:
 
-```
+```javascript
 a.__add__(b)
 ```  
 
 The `__add__` method may veto the call (effectively saying that it cannot perform the action) by returning `undefined` (or `void 0`). If the method invocation is not vetoed and a result is returned then this is the result of `a + b`. If the method invocation is vetoed then the `add` function will try:
 
-```
+```javascript
 b.__radd__(a)
 ```
 
