@@ -32,6 +32,8 @@ The following is a sampling including some of the most common support classes.
 
 ## Sample HTML
 
+Most of the following HTML code is standard, the crucial difference is the addition of the `canvas` tag and the `my-canvas` identifier that we will refer to in the script code.
+
 ```html
 <!doctype html>
 <html>
@@ -44,7 +46,7 @@ The following is a sampling including some of the most common support classes.
     <!-- SCRIPTS-MARKER -->
   </head>
   <body>
-    <canvas id='canvas'></canvas>
+    <canvas id='my-canvas'></canvas>
     <script>
     // CODE-MARKER
     </script>
@@ -58,7 +60,7 @@ The following is a sampling including some of the most common support classes.
 ## Sample Script
 
 ```typescript
-const engine = new EIGHT.Engine('canvas')
+const engine = new EIGHT.Engine('my-canvas')
   .size(600, 600)
   .clearColor(0.1, 0.1, 0.1, 1.0)
   .enable(EIGHT.Capability.DEPTH_TEST)
