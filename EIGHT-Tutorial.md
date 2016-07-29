@@ -7,3 +7,30 @@ This tutorial covers how to create a 3D graphics program using the EIGHT library
 I'll assume that you already know about [STEMCstudio](https://www.stemcstudio.com), and that you are using **Google Chrome** as your browser.
 
 Starting from  the STEMCstudio Home Page, press the *Code Now* button. This will being you to an empty STEMCstudio workspace. To get us going quickly we'll create a new project using the *New Project* menu option under the *Project Menu* on the toolbar. I recommend that you do this most of the time because it will setup your project correctly with useful features and testing boilerplate. OK, let's do this! Create a New Project and give it an original name such as *My first EIGHT project*.
+
+## The HTML Canvas
+
+If you double-click the `index.html` file then you should see something like this:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- STYLES-MARKER -->
+    <style>
+    /* STYLE-MARKER */
+    </style>
+    <script src='https://jspm.io/system.js'></script>
+    <!-- SHADERS-MARKER -->
+    <!-- SCRIPTS-MARKER -->
+  </head>
+  <body>
+    <script>
+    // CODE-MARKER
+    </script>
+    <script>
+        System.import('./index.js')
+    </script>
+  </body>
+</html>
+```
