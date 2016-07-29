@@ -25,3 +25,11 @@ For example, suppose you have fragment shader and vertex shader files called `vs
 const material = engine.material('vs', 'fs');
 ```
 
+The previous `material` call is equivalent to the following construction.
+
+```typescript
+const material = new EIGHT.HTMLScriptsMaterial(['vs','fs'], document, [], engine)
+```
+
+If you want to generate your own fragment source, the `EIGHT.ShaderMaterial` class my be helpful.
+
