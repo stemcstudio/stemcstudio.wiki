@@ -58,7 +58,8 @@ Now lets add a bit more code...
 ```typescript
 const engine = new EIGHT.Engine('my-canvas')
   .size(500, 500)
-  .clearColor(1.0, 0.0, 0.0, 1.0);
+  .clearColor(1.0, 0.0, 0.0, 1.0)
+  .enable(EIGHT.Capability.DEPTH_TEST);
 
 engine.clear();
 ```
@@ -72,16 +73,17 @@ Ok, let's tone it down a bit. Change the `clearColor` parameters to use equal pa
 
 ## Add a Box
 
-Let's a cube to our drawing, and some code to draw it to the canvas.
+Let's a green cube to our drawing, and some code to draw it to the canvas.
 
 ```typescript
 const engine = new EIGHT.Engine('my-canvas')
   .size(500, 500)
-  .clearColor(0.1, 0.1, 0.1, 1.0);
+  .clearColor(0.1, 0.1, 0.1, 1.0)
+  .enable(EIGHT.Capability.DEPTH_TEST);
 
 const ambients: EIGHT.Facet[] = [];
 
-const box = new EIGHT.Box({contextManager: engine});
+const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 
 engine.clear();
 
@@ -92,3 +94,33 @@ Just in case you are curious, `ambients: EIGHT.Facet[]` (*ambients whose type is
 
 1. The `Box` requires some form of illumination.
 2. We haven't specified where we are viewing the `Box` from or how it should be projected onto the canvas.
+
+Let's fix both of these by adding a `DirectionalLight` and a `PerspectiveCamera`:
+
+```typescript
+const engine = new EIGHT.Engine('my-canvas')
+  .size(500, 500)
+  .clearColor(0.1, 0.1, 0.1, 1.0)
+  .enable(EIGHT.Capability.DEPTH_TEST);
+
+const ambients: EIGHT.Facet[] = [];
+
+const camera = new EIGHT.PerspectiveCamera();
+camera.eye.z = 5
+ambients.push(camera)
+
+const dirLight = new EIGHT.DirectionalLight();
+ambients.push(dirLight)
+
+const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
+
+engine.clear();
+
+box.draw(ambients);
+```
+
+Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `draw` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial.
+
+Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you.
+
+At this point you should have a black square in the middle of the screen.
