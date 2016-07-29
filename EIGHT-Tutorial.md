@@ -220,3 +220,7 @@ In graphics programs, the creation of temporary objects inside the animation loo
 
 Not only does this have the same effect, you can prove that Operator Overloading is not involed by changing the *Settings* to not enable this feature.
 
+## Next Steps
+
+I suggest that you browse the EIGHT pages on this Wiki but don't try to absorb all the information. You can also  search the *STEMC arXiv* using *EIGHT* as a keyword and using other words to tune your search. There are many examples out there. Finally, EIGHT has API documentation that faithfully represents the code because it was generated from the source code. It also contains link to the source so that you can peek under the covers. There is currently a link to the API documentation in the *Settings* dialog on the STEMCstudio workspace page.
+
