@@ -192,3 +192,21 @@ Add the following line inside the animation loop just before drawing the ball.
   trackball.update()
 ```
 
+You should now be able to rotate the camera around the scene, pan, and zoom.
+
+## Updating the Lighting Direction
+
+You will notice that when you rotate the camera around the scene, the box goes dark. We're seeing the sides of the box that aren't illuminated. We can fix this by updating the direction of the light to coincide with the viewing direction of the camera. Add the following line immediately after the update of the trackball but just before the drawing of the box:
+
+```typescript
+  // Keep the directional light pointing in the same direction as the camera.  
+  dirLight.direction = camera.look - camera.eye
+```
+
+If you run your program now, the box will be black (or some other malfunction). What has gone wrong?
+
+The problem is that the vector subtraction operation `look - eye` requires a *Settings* feature called *Operator Overloading* to be enabled. If this feature is not enabled, the operation will be executed directly by the JavaScript runtime, probably returning `NaN`. Click the *Settings* (cogwheel) icon again and put a checkmark in the *Operator Overloading* checkbox.
+
+## Optimizing
+
+
