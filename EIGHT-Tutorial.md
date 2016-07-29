@@ -121,6 +121,6 @@ box.draw(ambients);
 
 Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `draw` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial.
 
-Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you.
+Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you. By default, the camera looks at the origin, so we're simply moving the camera back from the origin 5 units.
 
 At this point you should have a black square in the middle of the screen.
