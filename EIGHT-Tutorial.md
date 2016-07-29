@@ -207,6 +207,14 @@ If you run your program now, the box will be black (or some other malfunction). 
 
 The problem is that the vector subtraction operation `look - eye` requires a *Settings* feature called *Operator Overloading* to be enabled. If this feature is not enabled, the operation will be executed directly by the JavaScript runtime, probably returning `NaN`. Click the *Settings* (cogwheel) icon again and put a checkmark in the *Operator Overloading* checkbox.
 
-## Optimizing
+## Optimizing the Animation Loop
 
+In graphics programs, the creation of temporary objects inside the animation loop can impact performance because it gives the JavaScript garbage collector a lot more work to do. By using Operator Overloading within the animation loop, we are creating temporary objects. Although the performance impact will be minimal in this case, we will look at how to optimize the animation loop. We do this by re-writing the assignment to the `dirLight` `direction` property as follows:
+
+```typescript
+  // Keep the directional light pointing in the same direction as the camera.  
+  dirLight.direction.copy(camera.look).sub(camera.eye)
+``` 
+
+Not only does this have the same effect, you can prove that Operator Overloading is not involed by changing the *Settings* to not enable this feature.
 
