@@ -67,5 +67,58 @@ The following is a sampling including some of the most common support classes.
 </html>
 ```
 
+### Sample Script
+
+```typescript
+const engine = new EIGHT.Engine('canvas')
+  .size(600, 600)
+  .clearColor(0.1, 0.1, 0.1, 1.0)
+  .enable(EIGHT.Capability.DEPTH_TEST)
+
+const scene = new EIGHT.Scene(engine)
+
+const ambients: EIGHT.Facet[] = []
+
+const camera = new EIGHT.PerspectiveCamera()
+camera.eye.scale(5)
+ambients.push(camera)
+
+const dirLight = new EIGHT.DirectionalLight()
+ambients.push(dirLight)
+
+const trackball = new EIGHT.TrackballControls(camera, window)
+trackball.subscribe(engine.canvas)
+
+// Create drawables such as Arrow, Box, Curve, Grid, Sphere, Cylinder.
+// Add them to the scene here...
+const body = new EIGHT.Box({color: EIGHT.Color.green})
+scene.add(body)
+
+// const stats = new Stats()
+// document.body.appendChild(stats.dom)
+
+/**
+ * Animates the scene.
+ */
+const animate = function(timestamp: number) {
+  // stats.begin()
+  engine.clear()
+
+  trackball.update()
+
+  dirLight.direction = camera.look - camera.eye
+  // dirLight.direction.copy(camera.look).sub(camera.eye)
+
+  // Manupulate the X (Position) and R (Attitude)
+  // properties of your scene objects here...
+
+  scene.draw(ambients)
+  // stats.end()
+  requestAnimationFrame(animate)
+}
+
+requestAnimationFrame(animate)
+```
+
 
 As with other libraries, you will find a link to the library documentation in the `Settings` dialog on the STEMCstudio workspace page.
