@@ -34,3 +34,11 @@ If you double-click the `index.html` file then you should see something like thi
   </body>
 </html>
 ```
+
+WebGL needs a `WebGLRenderingContext` which is associated with an HTML5 Canvas. So we are going to need a `canvas` element. Add the canvas tag as the first child of the `body` tag:
+
+```html
+  <body>
+    <canvas id='my-canvas'></canvas>
+    <script>
+```
