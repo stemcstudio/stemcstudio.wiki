@@ -129,7 +129,7 @@ At this point you should have a green square in the middle of the screen.
 
 We're drawing the `box` once in the program. If we were to move the box we would not see the movement. We need to put the `draw` call inside an animation loop. In a Web browser, there is a special way of doing this so that the refresh of the canvas is synchronized with the graphics harware refresh. We use the `window.requestAnimationFrame` function and provide the callback function that contains our drawing requests.
 
-Modify the last few lines of your program as foi
+Modify the last few lines of your program as follows
 
 ```typescript
 const engine = new EIGHT.Engine('my-canvas')
@@ -148,7 +148,12 @@ ambients.push(dirLight)
 
 const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 
-const animate = function(timestamp: number) {
+/**
+ * animate is the callback point for requestAnimationFrame.
+ * This has been initialized with a function expression in order
+ * to avoid issues associated with JavaScript hoisting.
+ */
+const animate: FrameRequestCallback = function(timestamp: number) {
   engine.clear();
 
   box.draw(ambients);
@@ -157,8 +162,33 @@ const animate = function(timestamp: number) {
   
   box.R.rotorFromGeneratorAngle({a: 0, xy:0, yz:1, zx:0}, t)
 
+  // This call keeps the animation going.
   requestAnimationFrame(animate)
 }
 
+// This call "primes the pump".
 requestAnimationFrame(animate)
 ```
+
+All being well, you will have a rotating cube rotating around the x-axis.
+We'll discuss how to specify the rotation more geometrically elsewhere.
+
+## Adding a TrackBall to control the camera
+
+It would be nice if we could use our mouse to rotate, pan, and zoom around the box. EIGHT has a convenient utility for this task.
+
+Add the following lines just after creating the box.
+
+```typescript
+const trackball = new EIGHT.TrackballControls(camera, window)
+// Subscribe to mouse events from the canvas.
+trackball.subscribe(engine.canvas)
+```
+
+Add the following line inside the animation loop just before drawing the ball.
+
+```typescript
+  // Update the camera based upon mouse events received.  
+  trackball.update()
+```
+
