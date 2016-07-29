@@ -120,5 +120,9 @@ const animate = function(timestamp: number) {
 requestAnimationFrame(animate)
 ```
 
+## Low-Level API
+
+When using the low-level functionality you get to control both the data that is provided to the graphics pipeline as well as the program that is used to process the data. 
+
 
 As with other libraries, you will find a link to the library documentation in the `Settings` dialog on the STEMCstudio workspace page.
