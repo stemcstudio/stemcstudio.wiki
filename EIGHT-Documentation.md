@@ -42,6 +42,30 @@ The following is a sampling including some of the most common support classes.
 | TrackballControls | Used to manipulate a camera                      |
 | Trail             | Used to draw a history of an object              |
 
+### Sample HTML
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <style>
+    /* STYLE-MARKER */
+    </style>
+    <script src="https://jspm.io/system.js"></script>
+    <!-- SHADERS-MARKER -->
+    <!-- SCRIPTS-MARKER -->
+  </head>
+  <body>
+    <canvas id='canvas'></canvas>
+    <script>
+    // CODE-MARKER
+    </script>
+    <script>
+    System.import('./index.js')
+    </script>
+  </body>
+</html>
+```
 
 
 As with other libraries, you will find a link to the library documentation in the `Settings` dialog on the STEMCstudio workspace page.
