@@ -1,6 +1,6 @@
 ## Overview
 
-A `VertexBuffer` is a wrapped aroung a `WebGLBuffer`. Using EIGHT at this level is only a small step up from the WebGL API itself. Working at this level is good for WebGL prototyping or for making the fundamentals of WebGL clear without having to create lots of boilerplate code.
+A `VertexBuffer` is a wrapper around a `WebGLBuffer`. Using EIGHT at this level is only a small step up from the WebGL API itself. Working at this level is good for WebGL prototyping or for making the fundamentals of WebGL clear without having to create lots of boilerplate code.
 
 This sample demonstrates shader programming and the use of the EIGHT *fluent* API for rapid prototyping.
 
