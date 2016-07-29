@@ -42,3 +42,53 @@ WebGL needs a `WebGLRenderingContext` which is associated with an HTML5 Canvas. 
     <canvas id='my-canvas'></canvas>
     <script>
 ```
+
+## Start the Engine
+
+Open the `index.ts` file and add the following line at the top:
+
+```typescript
+const engine = new EIGHT.Engine('my-canvas')
+```
+
+This should give you an error in the gutter of the editor *Cannot find name 'EIGHT'.*. Of course! We need to add the EIGHT library as a dependency of our project. Click the *Settings* icon (cogwheel) and *place a check in the EIGHT checkbox*. After you have done this, the error should go away.
+
+Now lets add a bit more code...
+
+```typescript
+const engine = new EIGHT.Engine('my-canvas')
+  .size(500, 500)
+  .clearColor(1.0, 0.0, 0.0, 1.0);
+
+engine.clear();
+```
+
+We've set the size of our canvas as well as the color that we want to see when the canvas is cleared.
+Finally we actually clear the WebGL canvas.
+
+Now we can run our program using the *Launch Program* icon on the main toolbar. With any luck you should see a bright red square!
+
+Ok, let's tone it down a bit. Change the `clearColor` parameters to use equal parts `0.1` for *red*, *green* and *blue* parameters, but keep the *alpha* value at 1.0.
+
+## Add a Box
+
+Let's a cube to our drawing, and some code to draw it to the canvas.
+
+```typescript
+const engine = new EIGHT.Engine('my-canvas')
+  .size(500, 500)
+  .clearColor(0.1, 0.1, 0.1, 1.0);
+
+const ambients: EIGHT.Facet[] = [];
+
+const box = new EIGHT.Box({contextManager: engine});
+
+engine.clear();
+
+box.draw(ambients);
+```
+
+Just in case you are curious, `ambients: EIGHT.Facet[]` (*ambients whose type is an array of Facet*) is used to provide values for the `draw` call. What might these be? If you try running the program right now you wont see very much. We have two problems:
+
+1. The `Box` requires some form of illumination.
+2. We haven't specified where we are viewing the `Box` from or how it should be projected onto the canvas.
