@@ -166,7 +166,7 @@ const animate: FrameRequestCallback = function(timestamp: number) {
   
   const t = timestamp * 0.001
   
-  box.R.rotorFromGeneratorAngle({a: 0, xy:0, yz:1, zx:0}, t)
+  box.R.rotorFromGeneratorAngle({xy:0, yz:1, zx:0}, t)
 
   // This call keeps the animation going.
   requestAnimationFrame(animate)
