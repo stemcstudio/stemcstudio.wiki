@@ -1,5 +1,3 @@
-# EIGHT High-Level API
-
 EIGHT provides objects which isolate you from the complexities of WebGL. Broadly speaking, these objects divide into two camps; those objects that are drawable, and those objects that are used to support the drawing.
 
 ## Drawable Classes
