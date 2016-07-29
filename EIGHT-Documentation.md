@@ -2,8 +2,44 @@
 
 ## Overview
 
-EIGHT is the name of a JavaScript library that is available to STEMCstudio that provides convenient functionality for 3D graphics.
+EIGHT is the name of a JavaScript library that is distributed with STEMCstudio that provides functionality for 3D graphics using WebGL. The name EIGHT derives from the use of Geometric Algebra in the library.
+ 
+EIGHT provides a layered Application Programming Interface (API) for convenience and flexibility. The High-Level functionality is appropriate for simulating Physics. The Low-Level functionality is appropriate for geometric explorations and high performance computer graphics.
 
-The user guide for this library is under development (as of Jul 26, 2016).
+This documentation is tailored to the use of EIGHT from STEMCstudio.  
+
+## High-Level API
+
+EIGHT provides objects which isolate you from the complexities of WebGL. Broadly speaking, these objects divide into two camps; those objects that are drawable, and those objects that are used to support the drawing.
+
+## Drawable Classes
+
+| Class          | Description        | extends   |
+| -------------- | ------------------ | --------- |
+| Arrow          | Cone and Cylinder  | Mesh      |
+| Basis          | Three Lines        | Mesh      |
+| Box            | Cuboid             | RigidBody |
+| Curve          | Parametric curve   | Mesh      |
+| Cylinder       |                    | RigidBody |
+| Grid           | Parametric surface | Mesh      |
+| HollowCylinder | Cylinder with Hole | RigidBody |
+| Sphere         |                    | RigidBody |
+| Tetrahedron    |                    | Mesh      |
+
+## Support Classes
+
+The following is a sampling including some of the most common support classes.
+
+| Class             | Description                                      |
+| ----------------- | ------------------------------------------------ |
+| Engine            | Wrapper for WebGLRenderingContext                |
+| Scene             | Collection of Drawable objects                   |
+| Facet             | Provides WebGLProgram uniform parameters         |
+| PerspectiveCamera | Facet that provide projection and view matrices  |
+| DirectionalLight  | Facet that provides direction vector and a color |
+| TrackballControls | Used to manipulate a camera                      |
+| Trail             | Used to draw a history of an object              |
+
+
 
 As with other libraries, you will find a link to the library documentation in the `Settings` dialog on the STEMCstudio workspace page.
