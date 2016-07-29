@@ -39,7 +39,7 @@ As an example, EIGHT typically contains the following snippet inside the renderi
 The same result could have been done (less efficiently) using operator overloading:
 
 ```typescript
-  dirLight.position = camera.look - camera.eye;
+  dirLight.direction = camera.look - camera.eye;
 ```
 
 This operator overloading code is certainly clearer, but it creates a temporary variable from the subtraction which is then copied into the `position` attribute of the `dirLight` object. 
