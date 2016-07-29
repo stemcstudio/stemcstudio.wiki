@@ -4,6 +4,8 @@ A `VertexBuffer` is an EIGHT wrapper around a `WebGLBuffer`. Using EIGHT at this
 
 This sample demonstrates shader programming and the use of the EIGHT *fluent* API for rapid prototyping. The sample draws a rotating triangle in the xy-plane with vertices (0,0), (1,0), (0,1).
 
+The working sample can be found in the *STEMC arXiv* by searching for *EIGHT VertexBuffer*. 
+
 ## index.ts
 
 ```typescript
