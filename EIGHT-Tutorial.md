@@ -2,6 +2,8 @@
 
 This tutorial covers how to create a 3D graphics program using the EIGHT library within STEMCstudio. We'll be using the High-Level API features of EIGHT. You can dive deeper into EIGHT using the pages in the documentation.
 
+The complete working code for this tutorial can be found by searching the *STEMC arXiv* using the keywords/phrase *My first EIGHT project*. However, you are encouraged to follow this tutorial and build the complete sample from scratch. 
+
 ## Getting Started
 
 I'll assume that you already know about [STEMCstudio](https://www.stemcstudio.com), and that you are using **Google Chrome** as your browser.
