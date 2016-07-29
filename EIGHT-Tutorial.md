@@ -123,4 +123,42 @@ Adding the `camera` and `dirLight` to the `ambients` array is how we get the per
 
 Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you. By default, the camera looks at the origin, so we're simply moving the camera back from the origin 5 units.
 
-At this point you should have a black square in the middle of the screen.
+At this point you should have a green square in the middle of the screen.
+
+## Adding an Animation Loop
+
+We're drawing the `box` once in the program. If we were to move the box we would not see the movement. We need to put the `draw` call inside an animation loop. In a Web browser, there is a special way of doing this so that the refresh of the canvas is synchronized with the graphics harware refresh. We use the `window.requestAnimationFrame` function and provide the callback function that contains our drawing requests.
+
+Modify the last few lines of your program as foi
+
+```typescript
+const engine = new EIGHT.Engine('my-canvas')
+  .size(500, 500)
+  .clearColor(0.1, 0.1, 0.1, 1.0)
+  .enable(EIGHT.Capability.DEPTH_TEST);
+
+const ambients: EIGHT.Facet[] = [];
+
+const camera = new EIGHT.PerspectiveCamera();
+camera.eye.z = 5
+ambients.push(camera)
+
+const dirLight = new EIGHT.DirectionalLight();
+ambients.push(dirLight)
+
+const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
+
+const animate = function(timestamp: number) {
+  engine.clear();
+
+  box.draw(ambients);
+  
+  const t = timestamp * 0.001
+  
+  box.R.rotorFromGeneratorAngle({a: 0, xy:0, yz:1, zx:0}, t)
+
+  requestAnimationFrame(animate)
+}
+
+requestAnimationFrame(animate)
+```
