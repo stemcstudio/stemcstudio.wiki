@@ -1,12 +1,16 @@
 ## Overview
 
-This tutorial covers how to create a 3D graphics program using the EIGHT library within STEMCstudio. We'll be using the High-Level API features of EIGHT. You can dive deeper into EIGHT using the pages in the documentation.
+This tutorial covers how to create a 3D graphics program using the EIGHT library within STEMCstudio. We'll be using the High-Level API features of EIGHT. Later, you can dive deeper into EIGHT using the pages in the documentation.
 
-The complete working code for this tutorial can be found by searching the *STEMC arXiv* using the keywords/phrase *My first EIGHT project*. However, you are encouraged to follow this tutorial and build the complete sample from scratch. 
+The complete working code for this tutorial can be found by searching the *STEMC arXiv* using the keywords/phrase *My first EIGHT project*. However, you are encouraged to follow this tutorial and build the complete sample from scratch.
 
-## Getting Started
+## Assumptions
 
 I'll assume that you already know about [STEMCstudio](https://www.stemcstudio.com), and that you are using **Google Chrome** as your browser.
+
+I also assume that you are somewhat familiar with HTML and JavaScript. You don't have to be an expert in these because you can simply follow along with the tutorial and pick up things as we go along. 
+
+## Getting Started
 
 Starting from  the STEMCstudio Home Page, press the *Code Now* button. This will being you to an empty STEMCstudio workspace. To get us going quickly we'll create a new project using the *New Project* menu option under the *Project Menu* on the toolbar. I recommend that you do this most of the time because it will setup your project correctly with useful features and testing boilerplate. OK, let's do this! Create a New Project and give it an original name such as *My first EIGHT project*.
 
@@ -37,7 +41,7 @@ If you double-click the `index.html` file then you should see something like thi
 </html>
 ```
 
-WebGL needs a `WebGLRenderingContext` which is associated with an HTML5 Canvas. So we are going to need a `canvas` element. Add the canvas tag as the first child of the `body` tag:
+WebGL needs a `WebGLRenderingContext` which is associated with an HTML5 Canvas. So we are going to need to add a `canvas` element. Add the `canvas` tag as the first child of the `body` tag:
 
 ```html
   <body>
@@ -53,7 +57,7 @@ Open the `index.ts` file and add the following line at the top:
 const engine = new EIGHT.Engine('my-canvas')
 ```
 
-This should give you an error in the gutter of the editor *Cannot find name 'EIGHT'.*. Of course! We need to add the EIGHT library as a dependency of our project. Click the *Settings* icon (cogwheel) and *place a check in the EIGHT checkbox*. After you have done this, the error should go away.
+This should give you an error in the gutter of the editor - *Cannot find name 'EIGHT'.*. We need to add the EIGHT library as a dependency of our project! Click the *Settings* icon (cogwheel) and *place a check in the EIGHT checkbox*. After you have done this, the error should go away.
 
 Now lets add a bit more code...
 
@@ -75,7 +79,7 @@ Ok, let's tone it down a bit. Change the `clearColor` parameters to use equal pa
 
 ## Add a Box
 
-Let's a green cube to our drawing, and some code to draw it to the canvas.
+Let's add a green cube to our drawing, and some code to draw it to the canvas.
 
 ```typescript
 const engine = new EIGHT.Engine('my-canvas')
@@ -92,7 +96,7 @@ engine.clear();
 box.draw(ambients);
 ```
 
-Just in case you are curious, `ambients: EIGHT.Facet[]` (*ambients whose type is an array of Facet*) is used to provide values for the `draw` call. What might these be? If you try running the program right now you wont see very much. We have two problems:
+Just in case you are curious, `ambients: EIGHT.Facet[]` (transalted as *ambients whose type is an array of Facet*) is used to provide values for the `draw` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
 
 1. The `Box` requires some form of illumination.
 2. We haven't specified where we are viewing the `Box` from or how it should be projected onto the canvas.
@@ -121,7 +125,7 @@ engine.clear();
 box.draw(ambients);
 ```
 
-Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `draw` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial.
+Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `draw` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial (or elsewhere).
 
 Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you. By default, the camera looks at the origin, so we're simply moving the camera back from the origin 5 units.
 
@@ -175,7 +179,7 @@ requestAnimationFrame(animate)
 All being well, you will have a rotating cube rotating around the x-axis.
 We'll discuss how to specify the rotation more geometrically elsewhere.
 
-## Adding a TrackBall to control the camera
+## Adding TrackBallControls to control the camera using the mouse
 
 It would be nice if we could use our mouse to rotate, pan, and zoom around the box. EIGHT has a convenient utility for this task.
 
@@ -223,4 +227,8 @@ Not only does this have the same effect, you can prove that Operator Overloading
 ## Next Steps
 
 I suggest that you browse the EIGHT pages on this Wiki but don't try to absorb all the information. You can also  search the *STEMC arXiv* using *EIGHT* as a keyword and using other words to tune your search. There are many examples out there. Finally, EIGHT has API documentation that faithfully represents the code because it was generated from the source code. It also contains link to the source so that you can peek under the covers. There is currently a link to the API documentation in the *Settings* dialog on the STEMCstudio workspace page.
+
+## Summary
+
+We've seen the basics of what you can do with the High-Level EIGHT API. Although it works, there's a lot of mystery about what is going on under the covers and how you might customize it. Rest assured, EIGHT has been designed to be very modular and quite simple so that you can replace parts and create new parts. In another article I'll show how we can poke and prod this sample so that it gives up its secrets. You will soon be a master of EIGHT. 
 
