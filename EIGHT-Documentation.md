@@ -12,21 +12,23 @@ This documentation is tailored to the use of EIGHT from STEMCstudio.
 
 EIGHT provides objects which isolate you from the complexities of WebGL. Broadly speaking, these objects divide into two camps; those objects that are drawable, and those objects that are used to support the drawing.
 
-## Drawable Classes
+### Drawable Classes
 
-| Class          | Description        | extends   |
-| -------------- | ------------------ | --------- |
-| Arrow          | Cone and Cylinder  | Mesh      |
-| Basis          | Three Lines        | Mesh      |
-| Box            | Cuboid             | RigidBody |
-| Curve          | Parametric curve   | Mesh      |
-| Cylinder       |                    | RigidBody |
-| Grid           | Parametric surface | Mesh      |
-| HollowCylinder | Cylinder with Hole | RigidBody |
-| Sphere         |                    | RigidBody |
-| Tetrahedron    |                    | Mesh      |
+The following classes are provided for convenience.
 
-## Support Classes
+| Class          | Description                                             |
+| -------------- | ------------------------------------------------------- |
+| Arrow          | Cone and Cylinder                                       |
+| Basis          | Three Lines that may be used to represent basis vectors |
+| Box            | Cuboid                                                  |
+| Curve          | Parametric curve                                        |
+| Cylinder       |                                                         |
+| Grid           | Parametric surface                                      |
+| HollowCylinder | Cylinder with a Hole                                    |
+| Sphere         |                                                         |
+| Tetrahedron    |                                                         |
+
+### Support Classes
 
 The following is a sampling including some of the most common support classes.
 
