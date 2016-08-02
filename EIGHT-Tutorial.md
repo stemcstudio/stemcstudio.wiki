@@ -93,7 +93,7 @@ const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 
 engine.clear();
 
-box.draw(ambients);
+box.render(ambients);
 ```
 
 Just in case you are curious, `ambients: EIGHT.Facet[]` (transalted as *ambients whose type is an array of Facet*) is used to provide values for the `draw` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
@@ -122,10 +122,10 @@ const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 
 engine.clear();
 
-box.draw(ambients);
+box.render(ambients);
 ```
 
-Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `draw` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial (or elsewhere).
+Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `render` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial (or elsewhere).
 
 Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you. By default, the camera looks at the origin, so we're simply moving the camera back from the origin 5 units.
 
@@ -162,7 +162,7 @@ const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 const animate: FrameRequestCallback = function(timestamp: number) {
   engine.clear();
 
-  box.draw(ambients);
+  box.render(ambients);
   
   const t = timestamp * 0.001
   
