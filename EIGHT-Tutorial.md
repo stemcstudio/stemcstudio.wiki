@@ -79,7 +79,7 @@ Ok, let's tone it down a bit. Change the `clearColor` parameters to use equal pa
 
 ## Add a Box
 
-Let's add a green cube to our drawing, and some code to draw it to the canvas.
+Let's add a green cube to our drawing, and some code to render it to the canvas.
 
 ```typescript
 const engine = new EIGHT.Engine('my-canvas')
@@ -96,7 +96,7 @@ engine.clear();
 box.render(ambients);
 ```
 
-Just in case you are curious, `ambients: EIGHT.Facet[]` (transalted as *ambients whose type is an array of Facet*) is used to provide values for the `draw` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
+Just in case you are curious, `ambients: EIGHT.Facet[]` (transalted as *ambients whose type is an array of Facet*) is used to provide values for the `render` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
 
 1. The `Box` requires some form of illumination.
 2. We haven't specified where we are viewing the `Box` from or how it should be projected onto the canvas.
@@ -133,7 +133,7 @@ At this point you should have a green square in the middle of the screen.
 
 ## Adding an Animation Loop
 
-We're drawing the `box` once in the program. If we were to move the box we would not see the movement. We need to put the `draw` call inside an animation loop. In a Web browser, there is a special way of doing this so that the refresh of the canvas is synchronized with the graphics harware refresh. We use the `window.requestAnimationFrame` function and provide the callback function that contains our drawing requests.
+We're rendering the `box` once in the program. If we were to move the box we would not see the movement. We need to put the `render` call inside an animation loop. In a Web browser, there is a special way of doing this so that the refresh of the canvas is synchronized with the graphics harware refresh. We use the `window.requestAnimationFrame` function and provide the callback function that contains our drawing requests.
 
 Modify the last few lines of your program as follows
 
@@ -162,11 +162,11 @@ const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
 const animate: FrameRequestCallback = function(timestamp: number) {
   engine.clear();
 
-  box.render(ambients);
-  
   const t = timestamp * 0.001
   
   box.R.rotorFromGeneratorAngle({xy:0, yz:1, zx:0}, t)
+
+  box.render(ambients);
 
   // This call keeps the animation going.
   requestAnimationFrame(animate)
