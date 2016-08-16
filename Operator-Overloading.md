@@ -73,6 +73,24 @@ The following table summarizes the binary operators, their meaning, and the dund
 <tr>
 <td>^</td><td>exterior product</td><td>__wedge__</td><td>__rwedge__</td>
 </tr>
+<tr>
+<td>===</td><td>equality</td><td>__eq__</td><td>__req__</td>
+</tr>
+<tr>
+<td>!==</td><td>inequality</td><td>__ne__</td><td>__rne__</td>
+</tr>
+<tr>
+<td>>=</td><td>greater than or equal</td><td>__ge__</td><td>__rge__</td>
+</tr>
+<tr>
+<td>></td><td>greater than</td><td>__gt__</td><td>__rgt__</td>
+</tr>
+<tr>
+<td><=</td><td>less than or equal</td><td>__le__</td><td>__rle__</td>
+</tr>
+<tr>
+<td><</td><td>less than</td><td>__lt__</td><td>__leq__</td>
+</tr>
 </table>
 
 
