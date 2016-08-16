@@ -89,7 +89,7 @@ The following table summarizes the binary operators, their meaning, and the dund
 <td><=</td><td>less than or equal</td><td>__le__</td><td>__rle__</td>
 </tr>
 <tr>
-<td><</td><td>less than</td><td>__lt__</td><td>__leq__</td>
+<td><</td><td>less than</td><td>__lt__</td><td>__rlt__</td>
 </tr>
 </table>
 
