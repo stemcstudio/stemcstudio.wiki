@@ -4,7 +4,28 @@ Welcome to the STEMCstudio wiki!
 
 This is the official documentation for https://www.stemcstudio.com
 
-## Abstract
+## STEMCstudio in a nutshell.
+
+STEMCstudio is a general-purpose online computing environment that has been design with the following goals:
+
+* Make __mathematical and physical modeling__ an __active learning__ experience.
+* Support a __constructive__, __modeling and inquiry-based__ pedagogy.
+* Support new ways of teaching __Geometry and Geometric Algebra by using 3D Computer Graphics__.
+* Introduce __modern software development best practices__ to the student.
+
+## Features and Benefits
+
+* TypeScript language with __optional typing__ providing __syntax and semantic checking, and context assistance__.
+* __Online and in-browser__ minimizing setup effort and requiring __no install__.
+* __GutHub integration__ for __archiving student portfolio__.
+* __Multi-module/file__ projects for optimal __code organization and reuse__.
+* __README__ markdown file for __instructor and student notes__.
+* __Publish/Search__ capability for __program discovery__.
+* __Realtime collaborative editing__ for __mentoring and teamwork__.
+* __Multi-programming-language__ (HTML, GLSL shaders, TypeScript, CSS, JSON) for __flexibility__.
+* __Mathematical Operators and Geometric Algebra__ features for __STEM__ applications.
+
+## Web Application Development Paradigm
 
 STEMCstudio is a general-purpose, browser-based, programming environment optimized to support investigations of a computational, mathematical, and geometric nature. STEMCstudio uses a web application development paradigm typically involving an HTML file, one or more TypeScript files, and a CSS stylesheet. This flexible starting point makes it possible to create any kind of application that runs in a browser.
 
