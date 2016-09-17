@@ -37,7 +37,7 @@ But the additional layer of Python to JavaScript conversion had a downside. The 
 
 In 2012, another breakthrough happened. Microsoft released the language TypeScript, an enhancement to JavaScript for supporting the complexity of large projects. Such a language would provide two benefits in the STEM arena. The first would be that TypeScript would allow for an Intelligent Development Environment (IDE), reducing the cognitive load for students and allowing them to focus on the STEM task at hand. A student would be able to use IDE features like context assist popups, hover-over documentation, and be alerted to syntax and semantic errors. In addition, TypeScript would execute as fast as JavaScript, making realistic simulations possible. Finally, TypeScript and JavaScript are mainstream languages of the web era.
 
-
+Around 2014, STEMCstudio.org was conceived. The vision had shifted to encompass the idea of a more general-purpose programming tool that would support the integration of computing into the STEM curriculum.
 
 ## Web Application Development Paradigm
 
