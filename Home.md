@@ -26,6 +26,12 @@ STEMCstudio is a general-purpose online computing environment that has been desi
 * __Multi-programming-language__ (HTML, GLSL shaders, TypeScript, CSS, JSON) for __flexibility__.
 * __Mathematical Operators and Geometric Algebra__ features for __STEM__ applications.
 
+## A Brief History
+
+STEMCstudio began in 2010 as a quest to create visualization software for Geometric Algebra, the 21st Century mathematical notation for geometric concepts. It quickly became apparent that the available technologies (Java, Scala, OpenGL) created a software engineering barrier to entry for potential STEM students. The first breakthrough came with the use of Python running in the browser. By running in the browser, the software engineering barrier was immediately lowered because no installation was required. Additionally, using Python's special methods allowed mathematical notation and the rich set of Geometric Algebra operators to be supported. But the additional layer of Python to JavaScript conversion had a downside. The choice was either to be faithful to Python and run slowly in order to simulate Python correctly, or to use a Python-like language that was more like JavaScript and ran fast but was non-standard. It also be came apparent that meaningful student projects would require more flexibility and better code organization using multi-file projects.
+
+
+
 ## Web Application Development Paradigm
 
 STEMCstudio is a general-purpose, browser-based, programming environment optimized to support investigations of a computational, mathematical, and geometric nature. STEMCstudio uses a web application development paradigm typically involving an HTML file, one or more TypeScript files, and a CSS stylesheet. This flexible starting point makes it possible to create any kind of application that runs in a browser.
