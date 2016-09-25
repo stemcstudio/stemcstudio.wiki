@@ -2,8 +2,6 @@
 
 The `GeoCAS` library provides a multivector type for Geometric Algebra that is parameterized by the field type and supports arbitrary metrics. By having a parameterized field, the `Multivector<T>` type can be used for different kinds of numeric and symbolic computation. By having a configurable metric, the geometry of different kinds of spaces of different dimension may be computed.
 
-The most simple parameterization is to use `number` for the `T` parameter. This requires using an appropriate adapter for the `number` field. `GeoCAS` conveniently provides the `NumberFieldAdapter` class for this purpose.
-
 ### Example: An algebra for Euclidean 3D space:
 
 ```typescript
@@ -15,6 +13,7 @@ export const e1 = G3.unit(0);
 export const e2 = G3.unit(1);
 export const e3 = G3.unit(2);
 ```
+> The most simple parameterization is to use `number` for the `T` parameter. This requires using an appropriate adapter for the `number` field. `GeoCAS` conveniently provides the `NumberFieldAdapter` class for this purpose.
 
 ### Computing
 
