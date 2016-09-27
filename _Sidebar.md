@@ -17,6 +17,8 @@
 
 **News**
 
+* [What's New](https://github.com/stemcstudio/stemcstudio/wiki/What's-New)
+
 **EIGHT**
 
 * [Documentation](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
