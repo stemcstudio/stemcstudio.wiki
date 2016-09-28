@@ -20,10 +20,12 @@ const grid = new EIGHT.Grid({
 
 It should be apparent from the previous code that the Grid is most generally regarded as a parametric surface with the coordinates being [u, v]. The u coordinate ranges from uMin to uMax and is divided into the specified number of segments, uSegments. This means that there are uSegments + 1 values in the u coordinate. The corresponding statements apply for the v coordinate.
 
-The k (simplex) value may be 0, 1, or 2. The default value of 1 creates a grid consisting of lines. The value 0 creates a lattice of points at the line intersections. The value 2 creates a triangular mesh to represent a surface.
+The `aPosition` function is used to provide the position of the surface point in 3D space based upon the 2D [u, v] parameters.
 
-When the k value is 2 (surface), the aNormal property in the constructor should be used to define the surface normals.
+The `k` (simplex) value may be 0, 1, or 2. The default value of 1 creates a grid consisting of lines. The value 0 creates a lattice of points at the line intersections. The value 2 creates a triangular mesh to represent a surface.
 
-The EIGHT library also provides GridXY, GridYZ, GridZX as convenient ways to create line grids in the respective planes.
+When the `k` value is 2 (surface), the `aNormal` property in the constructor should be used to define the surface normals.
 
-The aColor parameter may be used to create a grid whose color varies from place to place.
+The EIGHT library also provides `GridXY`, `GridYZ`, and `GridZX` as convenient ways to create line grids in the respective planes.
+
+The `aColor` parameter may be used to create a grid whose color varies from place to place.
