@@ -23,6 +23,7 @@ sphere.radius = 0.5
 // The default color is not defined.
 sphere.color = EIGHT.Color.yellow
 // The position of the sphere is given by the uppercase `X` (vector) property.
+// The position corresponds to the center of the sphere.
 sphere.X = e1
 // The attitude of the sphere is given by the uppercase `R` (spinor) property.
 sphere.R = ...
