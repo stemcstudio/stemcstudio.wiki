@@ -30,6 +30,7 @@ Basic
 * [Creating a Sphere](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Sphere)
 * [Creating a Box](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Box)
 * [Creating an Arrow](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Arrow)
+* [Creating a Grid](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Grid)
 * [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
 
 Advanced
