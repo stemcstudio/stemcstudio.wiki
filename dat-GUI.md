@@ -56,7 +56,7 @@ class MyController extends dat.GUI {
 }
 ```
 
-There are many other ways of using this useful library. You can contain the dat.GUI instance. You can do class-less objects a la Douglas Crockford.
+There are many other ways of using this useful library. You could contain the dat.GUI instance. You could do class-less objects a la Douglas Crockford with containment of the dat.GUI instance.
 
 However you do it, dat.GUI is great for rapid prototyping, and has an attractive user interface. It's worth taking some time to browse the documentation.
 
