@@ -27,3 +27,32 @@ gui.add(box.X, 'y', -1, +1)
 gui.add(box.X, 'z', -1, +1)
 ```
 
+### Create a model object
+
+This example isn't much different, but does separate the view from the model.
+
+```typescript
+const model = {x: 0, y: 0, z: 0}
+
+const gui = new dat.GUI()
+
+gui.add(model, 'x', -1, +1)
+gui.add(model, 'y', -1, +1)
+gui.add(model, 'z', -1, +1)
+```
+
+### Extend dat.GUI using implementation inheritance
+
+This style allows you to hide some details. It also provides a way of 
+
+```typescript
+class MyController extends dat.GUI {
+  x = 0
+  constructor() {
+    this.add(this, 'x', -1, +1)
+  }
+}
+```
+
+There are many other ways of using this useful library.
+
