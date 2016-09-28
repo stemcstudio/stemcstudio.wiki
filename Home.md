@@ -9,7 +9,7 @@ This is the official documentation for https://www.stemcstudio.com
 STEMCstudio is a general-purpose online computing environment that has been designed with the following goals:
 
 * Make __mathematical and physical modeling__ an __active learning__ experience.
-* Support a __constructive__, __modeling and inquiry-based__ pedagogy.
+* Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
 * Support an __integrated__ __computing__ and __STEM__ curriculum.
 * Consolidate the tools needed for computing across all STEM disciplines, __reducing cognitive load__ for students and teachers alike.
 * Support new ways of teaching __Geometry and Geometric Algebra by using 3D Computer Graphics__.
