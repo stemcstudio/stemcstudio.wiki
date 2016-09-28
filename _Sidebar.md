@@ -24,7 +24,7 @@
 
 * [Description](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
 * [Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
-* [Sphere](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Sphere)
+* [Creating a Sphere](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Sphere)
 * [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
 * [Geometry and Primitive](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometry-and-Primitive)
 * [High Level API](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-High-Level-API)
