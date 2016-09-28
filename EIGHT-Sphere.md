@@ -1,5 +1,6 @@
 ![Sphere](https://raw.githubusercontent.com/stemcstudio/stemcstudio/master/images/eight-sphere.png)
-[Sphere](https://www.stemcstudio.com/#/gists/5c58e76429c8679e80fb6c7722ed5b7e)
+
+[Sphere Example](https://www.stemcstudio.com/#/gists/5c58e76429c8679e80fb6c7722ed5b7e)
 
 ### Easiest way to create a Sphere
 
