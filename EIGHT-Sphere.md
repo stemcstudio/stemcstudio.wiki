@@ -1,6 +1,6 @@
 ### Easiest way to create a Sphere
 
-The easiest way to create a Sphere is by supplying no arguments.
+The easiest way to create a Sphere is by supplying no arguments to the Sphere constructor.
 
 ```typescript
 const sphere = new EIGHT.Sphere()
