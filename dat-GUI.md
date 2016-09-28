@@ -6,7 +6,7 @@ That being said, there is one very useful and easy-to-use library that is especi
 
 The documentation for the library is very good:
 
-[dat.GUI Use Guide](http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage)
+[dat.GUI User Guide](http://workshop.chromeexperiments.com/examples/gui/#1--Basic-Usage)
 
 The project is very active, open-source, and can be found on GitHub:
 
