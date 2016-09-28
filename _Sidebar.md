@@ -22,13 +22,13 @@
 
 **EIGHT**
 
-* [Documentation](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
+* [Description](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
+* [Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
 * [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
 * [Geometry and Primitive](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometry-and-Primitive)
 * [High Level API](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-High-Level-API)
 * [Material and Shaders](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Material-and-Shaders)
 * [Mesh and Rigid Body](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Mesh-and-RigidBody)
-* [Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
 * [Vertex Buffer](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-VertexBuffer)
 
 **GeoCAS**
