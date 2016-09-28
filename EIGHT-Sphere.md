@@ -11,7 +11,8 @@ const sphere = new EIGHT.Sphere()
 scene.add(sphere)
 
 // In the animation callback function ...
-// The sphere is rendered because it is in the list of objects maintained by the scene.
+// The sphere is rendered because it is in the list of `Renderable`
+// objects maintained by the scene.
 scene.draw(ambients)
 ```
 
