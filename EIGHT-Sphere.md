@@ -10,14 +10,17 @@ scene.add(sphere)
 scene.draw(ambients)
 ```
 
-### Setting the Sphere properties 
+### Setting the common Sphere properties 
 
 ```typescript
+// The default radius is 1.
 sphere.radius = 0.5
-//
+// The default color is not defined.
 sphere.color = EIGHT.Color.yellow
-// The position of the sphere is given by the uppercase `X` property.
+// The position of the sphere is given by the uppercase `X` (vector) property.
 sphere.X = e1
+// The attitude of the sphere is given by the uppercase `R` (spinor) property.
+sphere.R = ...
 ```
 
 ### Best way to create a Sphere
