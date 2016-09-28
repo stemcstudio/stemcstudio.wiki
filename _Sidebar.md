@@ -36,4 +36,4 @@
 * [Multivector](https://github.com/stemcstudio/stemcstudio/wiki/GeoCAS-Multivector)
 
 **UNITS**
-* [Documentation](https://github.com/stemcstudio/stemcstudio/wiki/UNITS-Documentation)
+* [Description](https://github.com/stemcstudio/stemcstudio/wiki/UNITS-Documentation)
