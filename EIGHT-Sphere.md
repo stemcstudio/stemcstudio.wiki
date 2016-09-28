@@ -1,21 +1,28 @@
 ### Easiest way to create a Sphere
 
+The easiest way to create a Sphere is by supplying no arguments.
+
 ```typescript
 const sphere = new EIGHT.Sphere()
 scene.add(sphere)
+
+// In the animation callback function ...
+scene.draw(ambients)
 ```
 
 ### Setting the Sphere properties 
 
 ```typescript
 sphere.radius = 0.5
+//
 sphere.color = EIGHT.Color.yellow
+// The position of the sphere is given by the uppercase `X` property.
 sphere.X = e1
 ```
 
 ### Best way to create a Sphere
 
-The most efficient way to render multiple spheres is to create *one* `Sphere` instance and `render` it in  
+The most efficient way to render multiple spheres is to create *one* `Sphere` graphics instance and `render` it in multiple places corresponding to your model. In other words, the best practice is to separate your model from the graphical representation.
 
 ```typescript
 /**
