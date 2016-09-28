@@ -25,13 +25,14 @@
 Basic
 
 * [Description](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
-* [Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
-* [High Level API](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-High-Level-API)
+* [Getting Started Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
+* [High Level API Overiview](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-High-Level-API)
 * [Creating a Sphere](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Sphere)
 * [Creating a Box](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Box)
 * [Creating an Arrow](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Arrow)
 * [Creating a Grid](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Grid)
 * [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
+* [Controls](https://github.com/stemcstudio/stemcstudio/wiki/dat-GUI)
 
 Advanced
 
