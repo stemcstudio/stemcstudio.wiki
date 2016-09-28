@@ -12,7 +12,7 @@ STEMCstudio is a general-purpose online computing environment that has been desi
 * Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
 * Support an __integrated__ __computing__ and __STEM__ curriculum.
 * __Consolidate__ the __tools__ needed for computing across all STEM disciplines, __reducing cognitive load__ for students and teachers alike.
-* Support new ways of teaching __Geometry and Geometric Algebra by using 3D Computer Graphics__.
+* Support new ways of teaching __Geometry__ and __Geometric Algebra__ by using __3D Computer Graphics__.
 * Introduce __modern software development best practices__ to the student.
 
 ## Features and Benefits
