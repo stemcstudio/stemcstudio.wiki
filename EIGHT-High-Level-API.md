@@ -38,6 +38,7 @@ Most of the following HTML code is standard, the crucial difference is the addit
 <!doctype html>
 <html>
   <head>
+    <!-- STYLES-MARKER -->
     <style>
     /* STYLE-MARKER */
     </style>
