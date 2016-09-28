@@ -27,6 +27,8 @@ gui.add(box.X, 'y', -1, +1)
 gui.add(box.X, 'z', -1, +1)
 ```
 
+It's quick and dirty. Purists would argue that the controller is interacting directly with the view.
+
 ### Create a model object
 
 This example isn't much different, but does separate the view from the model.
@@ -54,5 +56,7 @@ class MyController extends dat.GUI {
 }
 ```
 
-There are many other ways of using this useful library.
+There are many other ways of using this useful library. You can contain the dat.GUI instance. You can do class-less objects a la Douglas Crockford.
+
+However you do it, dat.GUI is great for rapid prototyping, and has an attractive user interface. It's worth taking some time to browse the documentation.
 
