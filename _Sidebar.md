@@ -22,13 +22,18 @@
 
 **EIGHT**
 
+Basic
+
 * [Description](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Documentation)
 * [Tutoral](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Tutorial)
 * [Creating a Sphere](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Sphere)
 * [Creating a Box](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Box)
-* [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
-* [Geometry and Primitive](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometry-and-Primitive)
 * [High Level API](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-High-Level-API)
+* [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
+
+Advanced
+
+* [Geometry and Primitive](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometry-and-Primitive)
 * [Material and Shaders](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Material-and-Shaders)
 * [Mesh and Rigid Body](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Mesh-and-RigidBody)
 * [Vertex Buffer](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-VertexBuffer)
