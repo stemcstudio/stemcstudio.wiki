@@ -1,3 +1,5 @@
+![Sphere](https://raw.githubusercontent.com/stemcstudio/stemcstudio/master/images/eight-sphere.png)
+
 ### Easiest way to create a Sphere
 
 The easiest way to create a Sphere is by supplying no arguments to the Sphere constructor.
