@@ -3,10 +3,15 @@
 The easiest way to create a Sphere is by supplying no arguments to the Sphere constructor.
 
 ```typescript
+/**
+ * The sphere created does not yet have access to the graphics context.
+ */
 const sphere = new EIGHT.Sphere()
+// Adding the sphere to the Scene gives it access to the graphics context. 
 scene.add(sphere)
 
 // In the animation callback function ...
+// The sphere is rendered because it is in the list of objects maintained by the scene.
 scene.draw(ambients)
 ```
 
@@ -30,6 +35,7 @@ The most efficient way to render multiple spheres is to create *one* `Sphere` gr
 ```typescript
 /**
  * Providing the contextManager allows the sphere to be drawn independently of a Scene.
+ * This is because the contextManager provides access to the graphics context.
  */
 const sphere = new EIGHT.Sphere({contextManager: engine})
 
