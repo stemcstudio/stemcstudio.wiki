@@ -7,7 +7,7 @@ Suppose that you want to create your own 3D color cube with each of the faces be
 > This object will be useful in demonstrating rotations because the different colored faces will distinguish the attitude. In addition, for Geometric Algebra purposes, it will provide a way to represent bivectors and trivectors. 
 
 In this tutorial, we will show how you can create your own custom 3D objects using `EIGHT`.
-I am assuming that you are already familiar with the objects needed in a typical `EIGHT` program.
+I am assuming that you are already familiar with a typical `EIGHT` program.
 
 > From now on, for brevity, I am going to drop the `EIGHT` namespace prefix when I discuss entities in the `EIGHT` namespace. It should be obvious from the context that `Foo` means `EIGHT.Foo`.
 
