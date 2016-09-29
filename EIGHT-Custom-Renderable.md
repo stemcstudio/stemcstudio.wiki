@@ -193,3 +193,109 @@ window.onunload = function() {
 ```
 
 > The `EIGHT.refChange` function is a utility for tracking reference count changes. It will report memory leaks or violations of the reference counting protocol.
+
+We now get to the real business of rendering a 3D object. In WebGL, this requires two things.
+
+1. Data that we send to the WebGL pipeline. This is often called the *Geometry*.
+2. Shader programs that process the data. This is often called the *Material*.
+
+We'll do the Material part first.
+
+## Providing Material
+
+A `WebGLProgram` is composed of two kinds of sub-programs called shaders.
+
+Create a file called `vs.glsl` and add the following content.
+
+```glsl
+attribute vec3 aPosition;
+attribute vec3 aColor;
+uniform mat4 uModel;
+uniform mat4 uProjection;
+uniform mat4 uView;
+varying highp vec4 vColor;
+
+void main(void) {
+  gl_Position = uProjection * uView * uModel * vec4(aPosition, 1.0);
+  vColor = vec4(aColor, 1.0);
+}   
+```
+
+This program is called the *vertex shader*. The most important thing that it does is to set the special `gl_Position` variable. The *vertex shader* determines the position of a vertex from the attribute and uniform parameters.
+
+Create a file called `fs.glsl` and add the following content.
+
+```glsl
+precision mediump float;
+varying highp vec4 vColor;
+
+void main(void) {
+  gl_FragColor = vColor;
+}
+```
+
+This program is called the *fragment shader*. The most important thing that it does is to set the special `gl_FragColor` variable. The *fragment shader* determines the color of a pixel on your screen from the parameters it is given.
+
+We now want to load these shader programs, compile and link them into a `WebGLProgram` and cache the result in the ColorCube.
+
+Here is how we can do that:
+
+```typescript
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  private contextManager: EIGHT.ContextManager
+  private contextProvider: EIGHT.ContextProvider
+  private refCount = 0
+  private material: EIGHT.Material
+  constructor(contextManager: EIGHT.ContextManager) {
+    console.log("ColorCube constructor()")
+    this.contextManager = exchange(this.contextManager, contextManager)
+    this.addRef();
+  }
+  protected destructor(): void {
+    console.log("ColorCube destructor()")
+    this.material = exchange(this.material, void 0)
+    this.contextProvider = exchange(this.contextProvider, void 0)
+    this.contextManager = exchange(this.contextManager, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    console.log("ColorCube.render(...)")
+    this.material.use();
+  }
+  addRef(): number {
+    console.log("ColorCube.addRef()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', +1);
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    console.log("ColorCube.release()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', -1);
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextFree(...)")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextGain(...)")
+    if (!this.contextProvider) {
+      this.material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], this.contextManager)
+    }
+    this.contextProvider = exchange(this.contextProvider, contextProvider)
+  }
+  contextLost(): void {
+    console.log("ColorCube.contextLost()")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+}
+```
+
+We're using the `HTMLScriptsMaterial` to load the shader program source from the document.
+
+> In case you are wondering how the `vs.glsl` and `fs.glsl` file contents became part of the document, STEMCstudio does that for you. STEMCstudio will take files with the `glsl` extension and embed their contents in the document as `<script>` tags. If you were coding outside of STEMCstudio then you would either have to embed the GLSL code in the document yourself, or put the GLSL code in strings in your source and load them from there.
