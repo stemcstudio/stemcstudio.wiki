@@ -664,7 +664,7 @@ quad(6, 5, 1, 2)
 quad(4, 5, 6, 7)
 quad(5, 4, 0, 1)
 
-export default class Paralelepiped implements EIGHT.Renderable {
+export default class Parallelepiped implements EIGHT.Renderable {
   public name: string
   public transparent = false
   public a: EIGHT.Geometric3 = EIGHT.Geometric3.e1().clone()
