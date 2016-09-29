@@ -565,3 +565,36 @@ export default class ColorCube implements EIGHT.Renderable {
 
 ## Parameterizing the edges to make a Parallelepiped
 
+We'd like to be able to do something like the following to alter the vector description of the edges of the parallelepiped:
+
+```typescript
+parallelepiped.a = e1
+parallelepiped.b = e1 + e2
+parallelepiped.c = e3 * 0.05
+```
+
+This would then change the appearance dynamically, but in an efficient way that would not require refreshing WebGL buffers. All of the work takes place in the vertex shader program.
+
+Modify the  `vs.glsl` *vertex shader*  as follows.
+
+```glsl
+attribute vec3 aCoords;
+attribute vec3 aColor;
+uniform vec3 a;
+uniform vec3 b;
+uniform vec3 c;
+uniform mat4 uModel;
+uniform mat4 uProjection;
+uniform mat4 uView;
+varying highp vec4 vColor;
+
+void main(void) {
+  vec3 X = aCoords.x * a + aCoords.y * b + aCoords.z * c;
+  gl_Position = uProjection * uView * uModel * vec4(X, 1.0);
+  vColor = vec4(aColor, 1.0);
+}   
+```
+
+The change from the vertex shader for the cube is that we are now treating the aCoords attribute as a set of parameters rather than as position coordinates. We have added uniform variable parameters for our vectors, __a__, __b__, and __c__. We compute the actual position of a vertex by combining the parameters with the vectors.
+
+To complete the change, copy the file `ColorCube.ts` to a new file `Parallelepiped.ts` and  
