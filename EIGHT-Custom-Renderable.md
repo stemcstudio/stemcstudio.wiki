@@ -9,7 +9,7 @@ Suppose that you want to create your own 3D color cube with each of the faces be
 In this tutorial, we will show how you can create your own custom 3D objects using `EIGHT`.
 I am assuming that you are already familiar with a typical `EIGHT` program.
 
-> From now on, for brevity, I am going to drop the `EIGHT` namespace prefix when I discuss entities in the `EIGHT` namespace. It should be obvious from the context that `Foo` means `EIGHT.Foo`.
+> From now on, for brevity, I am going to drop the `EIGHT` namespace prefix when I discuss entities in the `EIGHT` namespace. It should be obvious from the context when `Foo` means `EIGHT.Foo`.
 
 ## Implementing the `Renderable` interface. 
 
