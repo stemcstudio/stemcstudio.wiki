@@ -597,4 +597,133 @@ void main(void) {
 
 The change from the vertex shader for the cube is that we are now treating the aCoords attribute as a set of parameters rather than as position coordinates. We have added uniform variable parameters for our vectors, __a__, __b__, and __c__. We compute the actual position of a vertex by combining the parameters with the vectors.
 
-To complete the change, copy the file `ColorCube.ts` to a new file `Parallelepiped.ts` and  
+To complete the change, rename the file `ColorCube.ts` to `Parallelepiped.ts` and define the properties for the vectors.
+
+```typescript
+/**
+ * Coordinates of the cube vertices.
+ */
+const vertices = [
+  [-0.5, -0.5, +0.5],
+  [-0.5, +0.5, +0.5],
+  [+0.5, +0.5, +0.5],
+  [+0.5, -0.5, +0.5],
+  [-0.5, -0.5, -0.5],
+  [-0.5, +0.5, -0.5],
+  [+0.5, +0.5, -0.5],
+  [+0.5, -0.5, -0.5],
+]
+
+/**
+ * Colors used for the faces.
+ * Only six of the eight colors are used.
+ */
+const colors = [
+  EIGHT.Color.black,
+  EIGHT.Color.red,
+  EIGHT.Color.yellow,
+  EIGHT.Color.green,
+  EIGHT.Color.blue,
+  EIGHT.Color.magenta,
+  EIGHT.Color.cyan,
+  EIGHT.Color.white
+]
+
+const aCoords: number[] = []
+const aColors: number[] = []
+
+const ID = 'parallelepiped'
+const NAME = 'Parallelepiped';
+
+/**
+ * Pushes positions and colors into the the aPositions and aColors arrays.
+ * A quad call pushes two triangles, making a square face.
+ * The dimensionality of each position is 3, but could be changed.
+ * The first parameter, a, is used to pick the color of the entire face.
+ */
+function quad(a: number, b: number, c: number, d: number): void {
+  const indices = [a, b, c, a, c, d]
+  
+  for (let i =0 ; i < indices.length; i++) {
+    const vertex: number[] = vertices[indices[i]]
+    const dims = vertex.length
+    for (let d = 0; d < dims; d++) {
+      aCoords.push(vertex[d])
+    }
+    const color: EIGHT.Color = colors[a]
+    aColors.push(color.r)
+    aColors.push(color.g)
+    aColors.push(color.b)
+  }
+}
+
+quad(1, 0, 3, 2)
+quad(2, 3, 7, 6)
+quad(3, 0, 4, 7)
+quad(6, 5, 1, 2)
+quad(4, 5, 6, 7)
+quad(5, 4, 0, 1)
+
+export default class Paralelepiped implements EIGHT.Renderable {
+  public name: string
+  public transparent = false
+  public a: EIGHT.Geometric3 = EIGHT.Geometric3.e1().clone()
+  public b: EIGHT.Geometric3 = EIGHT.Geometric3.e2().clone()
+  public c: EIGHT.Geometric3 = EIGHT.Geometric3.e3().clone()
+  private contextManager: EIGHT.ContextManager
+  private refCount = 0
+  private mesh: EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>
+  constructor(contextManager: EIGHT.ContextManager) {
+    this.contextManager = exchange(this.contextManager, contextManager)
+    this.addRef()
+  }
+  protected destructor(): void {
+    this.mesh = exchange(this.mesh, void 0)
+    this.contextManager = exchange(this.contextManager, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    const material = this.mesh.material;
+    material.use()
+    material.getUniform('a').uniform3f(this.a.x, this.a.y, this.a.z)
+    material.getUniform('b').uniform3f(this.b.x, this.b.y, this.b.z)
+    material.getUniform('c').uniform3f(this.c.x, this.c.y, this.c.z)
+    material.release()
+    this.mesh.render(ambients)
+  }
+  addRef(): number {
+    EIGHT.refChange(ID, NAME, +1)
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    EIGHT.refChange(ID, NAME, -1)
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    this.mesh = exchange(this.mesh, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    if (!this.mesh) {
+      const geometry = new EIGHT.GeometryArrays(void 0, this.contextManager)
+
+      geometry.mode = EIGHT.BeginMode.TRIANGLES
+      geometry.setAttribute('aCoords', {values: aCoords, size: 3, type: EIGHT.DataType.FLOAT})
+      geometry.setAttribute('aColor', {values: aColors, size: 3, type: EIGHT.DataType.FLOAT})
+
+      const material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], this.contextManager)
+      
+      this.mesh = new EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>(geometry, material, this.contextManager)
+
+      geometry.release()
+      material.release()
+    }
+  }
+  contextLost(): void {
+    this.mesh = exchange(this.mesh, void 0)
+  }
+}
+```  
