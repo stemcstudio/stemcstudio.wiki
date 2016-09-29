@@ -34,7 +34,7 @@ export default class ColorCube implements EIGHT.Renderable {
 }
 ```
 
-After importing into the main script using,
+After importing into the main script using...
 
 ```typescript
 import ColorCube from './ColorCube'
