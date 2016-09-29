@@ -306,3 +306,131 @@ You will notice that we have added the `ContextManager` as a parameter to our co
 const colorCube = new ColorCube(engine)
 scene.add(colorCube)
 ```
+
+## Providing Geometry
+
+Providing *Geometry* is often the most time consuming part of implementing a 3D object. It normally requires planning and mapping the object to be drawn to the available WebGL primitives. `EIGHT` provides many ways to do this. The method shown here uses a helper class, `GeometryArrays`, to implement a geometry. You might also implement the `Geometry` interface from scratch.
+
+```typescript
+/**
+ * Coordinates of the cube vertices.
+ */
+const vertices = [
+  [-0.5, -0.5, +0.5],
+  [-0.5, +0.5, +0.5],
+  [+0.5, +0.5, +0.5],
+  [+0.5, -0.5, +0.5],
+  [-0.5, -0.5, -0.5],
+  [-0.5, +0.5, -0.5],
+  [+0.5, +0.5, -0.5],
+  [+0.5, -0.5, -0.5],
+]
+
+/**
+ * Colors used for the faces.
+ * Only six of the eight colors are used.
+ */
+const colors = [
+  EIGHT.Color.black,
+  EIGHT.Color.red,
+  EIGHT.Color.yellow,
+  EIGHT.Color.green,
+  EIGHT.Color.blue,
+  EIGHT.Color.magenta,
+  EIGHT.Color.cyan,
+  EIGHT.Color.white
+]
+
+const aPositions: number[] = []
+const aColors: number[] = []
+
+/**
+ * Pushes positions and colors into the the aPositions and aColors arrays.
+ * A quad call pushes two triangles, making a square face.
+ * The dimensionality of each position is 3, but could be changed.
+ * The first parameter, a, is used to pick the color of the entire face.
+ */
+function quad(a: number, b: number, c: number, d: number): void {
+  const indices = [a, b, c, a, c, d]
+  
+  for (let i =0 ; i < indices.length; i++) {
+    const vertex: number[] = vertices[indices[i]]
+    const dims = vertex.length
+    for (let d = 0; d < dims; d++) {
+      aPositions.push(vertex[d])
+    }
+    const color: EIGHT.Color = colors[a]
+    aColors.push(color.r)
+    aColors.push(color.g)
+    aColors.push(color.b)
+  }
+}
+
+quad(1, 0, 3, 2)
+quad(2, 3, 7, 6)
+quad(3, 0, 4, 7)
+quad(6, 5, 1, 2)
+quad(4, 5, 6, 7)
+quad(5, 4, 0, 1)
+
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  private contextManager: EIGHT.ContextManager
+  private contextProvider: EIGHT.ContextProvider
+  private refCount = 0
+  private geometry: EIGHT.GeometryArrays
+  private material: EIGHT.Material
+  constructor(contextManager: EIGHT.ContextManager) {
+    console.log("ColorCube constructor()")
+    this.contextManager = exchange(this.contextManager, contextManager)
+    this.addRef();
+  }
+  protected destructor(): void {
+    console.log("ColorCube destructor()")
+    this.geometry = exchange(this.geometry, void 0)
+    this.material = exchange(this.material, void 0)
+    this.contextProvider = exchange(this.contextProvider, void 0)
+    this.contextManager = exchange(this.contextManager, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    console.log("ColorCube.render(...)")
+    this.material.use();
+  }
+  addRef(): number {
+    console.log("ColorCube.addRef()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', +1);
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    console.log("ColorCube.release()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', -1);
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextFree(...)")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextGain(...)")
+    if (!this.contextProvider) {
+      this.geometry = new EIGHT.GeometryArrays(void 0, this.contextManager)
+      this.geometry.mode = EIGHT.BeginMode.TRIANGLES
+      this.geometry.setAttribute('aPosition', {values: aPositions, size: 3, type: EIGHT.DataType.FLOAT})
+      this.geometry.setAttribute('aColor', {values: aColors, size: 3, type: EIGHT.DataType.FLOAT})
+
+      this.material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], this.contextManager)
+    }
+    this.contextProvider = exchange(this.contextProvider, contextProvider)
+  }
+  contextLost(): void {
+    console.log("ColorCube.contextLost()")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+}
+``` 
