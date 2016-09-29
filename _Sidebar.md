@@ -31,6 +31,7 @@ Basic
 * [Creating a Box](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Box)
 * [Creating an Arrow](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Arrow)
 * [Creating a Grid](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Grid)
+* [Creating a custom Renderable](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Custom-Renderable)
 * [Geometric3](https://github.com/stemcstudio/stemcstudio/wiki/EIGHT-Geometric3)
 * [Controls](https://github.com/stemcstudio/stemcstudio/wiki/dat-GUI)
 
