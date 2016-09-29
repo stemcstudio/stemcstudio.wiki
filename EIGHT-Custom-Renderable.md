@@ -499,4 +499,69 @@ export default class ColorCube implements EIGHT.Renderable {
 }
 ```
 
- 
+## Cleaning Up
+
+At this point you may have noticed that the `geometry` and `material` references in the `ColorCube` are redundant now that we have a `mesh` property. So `geometry` and `material` can be converted into local variables.
+
+```typescript
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  private contextManager: EIGHT.ContextManager
+  private refCount = 0
+  private mesh: EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>
+  constructor(contextManager: EIGHT.ContextManager) {
+    this.contextManager = exchange(this.contextManager, contextManager)
+    this.addRef();
+  }
+  protected destructor(): void {
+    this.mesh = exchange(this.mesh, void 0)
+    this.contextManager = exchange(this.contextManager, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    this.mesh.render(ambients)
+  }
+  addRef(): number {
+    EIGHT.refChange('color-cube-id', 'ColorCube', +1);
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    EIGHT.refChange('color-cube-id', 'ColorCube', -1);
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    this.mesh = exchange(this.mesh, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    if (!this.mesh) {
+      const geometry = new EIGHT.GeometryArrays(void 0, this.contextManager)
+
+      geometry.mode = EIGHT.BeginMode.TRIANGLES
+      geometry.setAttribute('aPosition', {values: aPositions, size: 3, type: EIGHT.DataType.FLOAT})
+      geometry.setAttribute('aColor', {values: aColors, size: 3, type: EIGHT.DataType.FLOAT})
+
+      const material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], this.contextManager)
+      
+      this.mesh = new EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>(geometry, material, this.contextManager)
+
+      geometry.release()
+      material.release()
+    }
+  }
+  contextLost(): void {
+    this.mesh = exchange(this.mesh, void 0)
+  }
+}
+```
+
+## Solution
+
+[Working Solution](https://www.stemcstudio.com/#/gists/c69d841fd4d98ba691d7205d146ac036)
+
+## Parameterizing the edges to make a Parallelepiped
+
