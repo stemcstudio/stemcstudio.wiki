@@ -47,5 +47,5 @@ const colorCube = new ColorCube()
 scene.add(colorCube)
 ```
 
-If you now execute the code, you should see the `ColorCube` being constructed followed by the `render` method being called many times (each time the animation callback is called following requestAnimationFrame).
+If you now execute the code, you should see (in the consle) a `ColorCube` instance being constructed followed by its `render` method being called many times (each time the animation callback is called in response to requestAnimationFrame).
 
