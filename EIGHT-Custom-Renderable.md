@@ -2,7 +2,7 @@
 
 > Under Construction
 
-Suppose that you want to create your own 3D color cube with each of the faces being a different color. You want the color cube to interact with the `EIGHT` library. You would also like the shape to be parameterized by three vectors, __a__, __b__, and __c__, so that it can represent a parallelepiped. You also want the parameterization to be dynamic so that it can be morphed efficiently when the vectors are changed.
+Suppose that you want to create your own 3D color cube with each of the faces being a different color. You want the color cube to interact with the `EIGHT` library. You would also like the shape to be parameterized by three vectors, __a__, __b__, and __c__, so that it can represent a parallelepiped. You also want the parameterization to be dynamic so that the visualization can be morphed efficiently when the vectors are changed.
 
 > This object will be useful in demonstrating rotations because the different colored faces will distinguish the attitude. In addition, for Geometric Algebra purpose, it will provide a way to represent bivectors and trivectors. 
 
