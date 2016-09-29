@@ -299,3 +299,10 @@ export default class ColorCube implements EIGHT.Renderable {
 We're using the `HTMLScriptsMaterial` to load the shader program source from the document.
 
 > In case you are wondering how the `vs.glsl` and `fs.glsl` file contents became part of the document, STEMCstudio does that for you. STEMCstudio will take files with the `glsl` extension and embed their contents in the document as `<script>` tags. If you were coding outside of STEMCstudio then you would either have to embed the GLSL code in the document yourself, or put the GLSL code in strings in your source and load them from there.
+
+You will notice that we have added the `ContextManager` as a parameter to our constructor, so we will need to fix up the main script accordingly:
+
+```typescript
+const colorCube = new ColorCube(engine)
+scene.add(colorCube)
+```
