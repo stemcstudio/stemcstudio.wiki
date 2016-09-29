@@ -97,9 +97,10 @@ export default class ColorCube implements EIGHT.Renderable {
   name: string
   transparent: boolean
   private contextProvider
-  private refCount = 1
+  private refCount = 0
   constructor() {
     console.log("ColorCube constructor()")
+    this.addRef();
   }
   protected destructor(): void {
     console.log("ColorCube destructor()")
@@ -110,11 +111,13 @@ export default class ColorCube implements EIGHT.Renderable {
   }
   addRef(): number {
     console.log("ColorCube.addRef()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', +1);
     this.refCount++
     return this.refCount
   }
   release(): number {
     console.log("ColorCube.release()")
+    EIGHT.refChange('color-cube-id', 'ColorCube', -1);
     this.refCount--
     if (this.refCount === 0) {
       this.destructor()
@@ -165,7 +168,7 @@ The lifecyle should now be...
 - release
 - destructor
 
-> You will only see this lifecyle if the cleanup of objects in your main script is observed.
+> You will only see this lifecyle if the cleanup of objects in your main script is observed. This is the subject of the following section.
 
 ## Releasing `Shareable` objects in the main script
 
@@ -188,3 +191,5 @@ window.onunload = function() {
     // ...
 }
 ```
+
+> The `EIGHT.refChange` function is a utility for tracking reference count changes. It will report memory leaks or violations of the reference counting protocol.
