@@ -49,3 +49,39 @@ scene.add(colorCube)
 
 If you now execute the code, you should see (in the consle) a `ColorCube` instance being constructed followed by its `render` method being called many times (each time the animation callback is called in response to requestAnimationFrame).
 
+## Implementing the `ContextConsumer` interface. 
+
+Our `ColorCube` requires access to the `WebGLRenderingContext` so that it can it can interact with the WebGL rendering pipeline. This can be done in many ways, but the `EIGHT` way is to implement the optional methods of the `ContextConsumer` interface. By doing so, the `ColorCube` gets access to the `WebGLRendering` context in a way that takes into account that the context may not always be available.
+
+> Handling context loss in the browser and recovering is really an advanced feature in a graphics library, but it is baked into the core of `EIGHT`.
+
+Add the `contextFree`, `contextGain`, and `contextLoss` methods to the `ColorCube`.  
+
+```typescript
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  constructor() {
+    console.log("ColorCube constructor()")
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    console.log("ColorCube.render(...)")
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextFree(...)")
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextGain(...)")
+  }
+  contextLost(): void {
+    console.log("ColorCube.contextLost()")
+  }
+}
+```
+
+If you now execute the project you should see (in the console) the lifecycle of the `ColorCube` starting to unfold:
+
+- constructor
+- contextGain
+- render
+- contextFree
