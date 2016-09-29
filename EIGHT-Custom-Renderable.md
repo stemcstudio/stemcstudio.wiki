@@ -434,3 +434,69 @@ export default class ColorCube implements EIGHT.Renderable {
   }
 }
 ``` 
+
+## Binding Geometry and Material into a Mesh
+
+Again, there are many ways to complete the `render` method. There is a *dance* that happens between the `Geometry` and the `Material` that is encapsulated in the `Mesh`, so using the `Mesh` utility is a good way to get the job done.
+
+```typescript
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  private contextManager: EIGHT.ContextManager
+  private contextProvider: EIGHT.ContextProvider
+  private refCount = 0
+  private geometry: EIGHT.GeometryArrays
+  private material: EIGHT.HTMLScriptsMaterial
+  private mesh: EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>
+  constructor(contextManager: EIGHT.ContextManager) {
+    this.contextManager = exchange(this.contextManager, contextManager)
+    this.addRef();
+  }
+  protected destructor(): void {
+    this.geometry = exchange(this.geometry, void 0)
+    this.material = exchange(this.material, void 0)
+    this.mesh = exchange(this.mesh, void 0)
+    this.contextProvider = exchange(this.contextProvider, void 0)
+    this.contextManager = exchange(this.contextManager, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    this.mesh.render(ambients)
+  }
+  addRef(): number {
+    EIGHT.refChange('color-cube-id', 'ColorCube', +1);
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    EIGHT.refChange('color-cube-id', 'ColorCube', -1);
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    if (!this.contextProvider) {
+      this.geometry = new EIGHT.GeometryArrays(void 0, this.contextManager)
+      this.geometry.mode = EIGHT.BeginMode.TRIANGLES
+      this.geometry.setAttribute('aPosition', {values: aPositions, size: 3, type: EIGHT.DataType.FLOAT})
+      this.geometry.setAttribute('aColor', {values: aColors, size: 3, type: EIGHT.DataType.FLOAT})
+
+      this.material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], this.contextManager)
+      
+      this.mesh = new EIGHT.Mesh<EIGHT.GeometryArrays, EIGHT.HTMLScriptsMaterial>(this.geometry, this.material, this.contextManager)
+
+    }
+    this.contextProvider = exchange(this.contextProvider, contextProvider)
+  }
+  contextLost(): void {
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+}
+```
+
+ 
