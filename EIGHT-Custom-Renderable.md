@@ -153,3 +153,38 @@ function exchange<T extends EIGHT.Shareable>(mine: T, yours: T): T {
     }
 }
 ```
+
+The lifecyle should now be...
+
+- constructor
+- addRef
+- contextGain
+- release
+- render
+- contextFree
+- release
+- destructor
+
+> You will only see this lifecyle if the cleanup of objects in your main script is observed.
+
+## Releasing `Shareable` objects in the main script
+
+> A `Shareable` object, upon construction, will have an internal reference count of 1. Each time some other object keeps a reference to that `Shareable` object it should call the `addRef` method which increments the reference count. When that same object no longer needs to keep the reference it calls the `release` method which decrements the reference count. When the reference count on an object falls to zero, it should perform cleanup of any resources it has acquired during its lifetime (because no objects are using it).
+
+Here is how you might modify a typical `EIGHT` program to properly cleanup
+
+```typescript
+window.onunload = function() {
+
+    // ...
+
+    engine.stop()
+    engine.release()
+
+    colorCube.release()
+
+    scene.release()
+
+    // ...
+}
+```
