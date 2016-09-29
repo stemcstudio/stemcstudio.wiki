@@ -85,3 +85,71 @@ If you now execute the project you should see (in the console) the lifecycle of 
 - contextGain
 - render
 - contextFree
+
+## Implementing the `Shareable` interface.
+
+During the operation of a WebGL program, resources may be acquired such buffers, shaders, textures, and programs. If these resources are not freed during a long-running program then there will be a memory leak. These resources will be cleaned up at the end of the browser session, but not during the session. `EIGHT` takes the viewpoint that it should be possible to support long-running programs. `EIGHT` also assumes that resources acquired may be shared in your program. This presents a problem for when it is appropriate to cleanup WebGL resources. `EIGHT` handles this by using an approach called *reference counting*. The interface that declares an object to be a good reference-counted citizen is called `Shareable`.
+
+The following code implements the `addRef` and `release` methods of the `Shareable` interface and correctly handles the caching of the `contextProvider` as a private property. Implement the changes and observe the full lifecycle.
+
+```typescript
+export default class ColorCube implements EIGHT.Renderable {
+  name: string
+  transparent: boolean
+  private contextProvider
+  private refCount = 1
+  constructor() {
+    console.log("ColorCube constructor()")
+  }
+  protected destructor(): void {
+    console.log("ColorCube destructor()")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+  render(ambients: EIGHT.Facet[]): void {
+    console.log("ColorCube.render(...)")
+  }
+  addRef(): number {
+    console.log("ColorCube.addRef()")
+    this.refCount++
+    return this.refCount
+  }
+  release(): number {
+    console.log("ColorCube.release()")
+    this.refCount--
+    if (this.refCount === 0) {
+      this.destructor()
+    }
+    return this.refCount
+  }
+  contextFree(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextFree(...)")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+  contextGain(contextProvider: EIGHT.ContextProvider): void {
+    console.log("ColorCube.contextGain(...)")
+    if (!this.contextProvider) {
+    }
+    this.contextProvider = exchange(this.contextProvider, contextProvider)
+  }
+  contextLost(): void {
+    console.log("ColorCube.contextLost()")
+    this.contextProvider = exchange(this.contextProvider, void 0)
+  }
+}
+
+function exchange<T extends EIGHT.Shareable>(mine: T, yours: T): T {
+    if (mine !== yours) {
+        if (yours && yours.addRef) {
+            yours.addRef();
+        }
+        if (mine && mine.release) {
+            mine.release();
+        }
+        return yours;
+    }
+    else {
+        // Keep mine, it's the same as yours anyway.
+        return mine;
+    }
+}
+```
