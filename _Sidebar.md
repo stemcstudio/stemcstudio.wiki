@@ -17,7 +17,7 @@
 * [Using External JavaScript Libraries](https://github.com/stemcstudio/stemcstudio/wiki/Using-External-JavaScript-Libraries)
 * [Keyboard Shortcuts](https://github.com/stemcstudio/stemcstudio/wiki/Keyboard-Shortcuts)
 
-**News**
+**Interest**
 
 * [What's New](https://github.com/stemcstudio/stemcstudio/wiki/What's-New)
 * [Computer Science Education](https://github.com/stemcstudio/stemcstudio/wiki/Computer-Science-Education)
