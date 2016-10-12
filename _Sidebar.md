@@ -20,6 +20,7 @@
 **News**
 
 * [What's New](https://github.com/stemcstudio/stemcstudio/wiki/What's-New)
+* [Computer Science Education](https://github.com/stemcstudio/stemcstudio/wiki/Computer-Science-Education)
 
 **EIGHT**
 
