@@ -15,7 +15,7 @@
 * [Workspace Errors](https://github.com/stemcstudio/stemcstudio/wiki/Workspace-Errors)
 * [Find and Replace](https://github.com/stemcstudio/stemcstudio/wiki/Find-and-Replace)
 * [Operator Overloading](https://github.com/stemcstudio/stemcstudio/wiki/Operator-Overloading)
-* [Using External JavaScript Libraries](https://github.com/stemcstudio/stemcstudio/wiki/Using-External-JavaScript-Libraries)
+* [Using External Libraries](https://github.com/stemcstudio/stemcstudio/wiki/Using-External-JavaScript-Libraries)
 * [Keyboard Shortcuts](https://github.com/stemcstudio/stemcstudio/wiki/Keyboard-Shortcuts)
 
 **Interest**
