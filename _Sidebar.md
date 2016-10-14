@@ -7,7 +7,6 @@
 * [Saving Projects to GitHub](https://github.com/stemcstudio/stemcstudio/wiki/Saving-Projects-to-GitHub)
 * [Testing using Jasmine](https://github.com/stemcstudio/stemcstudio/wiki/Testing-using-Jasmine)
 * [The STEMC arXiv](https://github.com/stemcstudio/stemcstudio/wiki/The-STEMC-arXiv)
-
 * [Learning TypeScript](https://github.com/stemcstudio/stemcstudio/wiki/Learning-TypeScript)
 
 **STEMCstudio Advanced**
