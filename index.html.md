@@ -93,7 +93,7 @@ The `type` attribute of the script tag is determined by looking for the `gl_Posi
 
 ### CODE-MARKER
 
-Source files are transpiled by the TypeScript compiler into `System.register` format.
+When you write code in STEMCstudio you will often be using the TypeScript language. However, modern web browsers only know how to execute JavaScript code. STEMCstudio ensures that TypeScript source files are transpiled by the TypeScript compiler into JavaScript and wrapped in module loading code called the `System.register` format. The wrapping of the code makes it easy for you to create modules of code.
 
 The script tag
 
@@ -109,7 +109,7 @@ The script tag
 <script>System.import('./script.js')</script>
 ```
 
-in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension.
+in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension. Remember, your TypeScript file is automatically transpiled into JavaScript for you!
 
 ## Other HTML Files
 
