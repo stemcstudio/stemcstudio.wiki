@@ -12,6 +12,7 @@ The following code shows a typical `index.html` file in a STEMCstudio project.
 <!doctype html>
 <html>
 <head>
+  <!-- STYLES-MARKER --> 
   <style>
   /* STYLE-MARKER */
   </style>
