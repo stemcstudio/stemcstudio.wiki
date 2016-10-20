@@ -96,7 +96,7 @@ engine.clear();
 box.render(ambients);
 ```
 
-Just in case you are curious, `ambients: EIGHT.Facet[]` (transalted as *ambients whose type is an array of Facet*) is used to provide values for the `render` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
+Just in case you are curious, `ambients: EIGHT.Facet[]` (translated as *ambients whose type is an array of Facet*) is used to provide values for the `render` call. What might these be? Well, if you try running the program right now you wont see very much because we have two problems:
 
 1. The `Box` requires some form of illumination.
 2. We haven't specified where we are viewing the `Box` from or how it should be projected onto the canvas.
