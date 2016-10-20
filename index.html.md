@@ -51,6 +51,8 @@ In STEMCstudio, you get to control where your code should be inserted into the H
 
 ### SHADERS-MARKER
 
+If you are not writing WebGL shader programs you can skip this section.
+
 Suppose that you are writing a custom GLSL shader with the filename `vs.glsl` and contents:
 
 ```glsl
