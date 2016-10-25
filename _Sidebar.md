@@ -20,7 +20,13 @@
 **Interest**
 
 * [What's New](https://github.com/stemcstudio/stemcstudio/wiki/What's-New)
+* [The Role of Programming](https://www.youtube.com/watch?v=arMH5GjBwUQ)
 * [Computer Science Education](https://github.com/stemcstudio/stemcstudio/wiki/Computer-Science-Education)
+
+
+**Computer Graphics**
+
+* [An Introduction to WebGL Programming](https://www.youtube.com/watch?v=tgVLb6fOVVc)
 
 **EIGHT**
 
