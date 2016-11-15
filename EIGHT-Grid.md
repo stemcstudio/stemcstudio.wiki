@@ -1,8 +1,7 @@
 A Grid is commonly used as a reference backdrop. The default Grid lies in the xy-plane. If all default parameters were explicitly provided, the construction would appear as follows.
  
 ```typescript
-const grid = new EIGHT.Grid({
-  contextManager: engine,
+const grid = new EIGHT.Grid(engine, {
   uMin: -1,
   uMax: +1,
   uSegments: 10,
