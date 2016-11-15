@@ -29,6 +29,7 @@ The following is a sampling including some of the most common support classes.
 | DirectionalLight  | Facet that provides direction vector and a color |
 | TrackballControls | Used to manipulate a camera                      |
 | Trail             | Used to draw a history of an object              |
+| Group             | Used to group objects together                   |
 
 ## Sample HTML
 
