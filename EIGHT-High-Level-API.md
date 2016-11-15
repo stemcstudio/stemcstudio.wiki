@@ -82,7 +82,7 @@ trackball.subscribe(engine.canvas)
 
 // Create drawables such as Arrow, Box, Curve, Grid, Sphere, Cylinder.
 // Add them to the scene here...
-const body = new EIGHT.Box({color: EIGHT.Color.green})
+const body = new EIGHT.Box(engine, {color: EIGHT.Color.green})
 scene.add(body)
 
 // const stats = new Stats()
