@@ -67,6 +67,7 @@ Create an HTML file called `tests.html`:
     /* STYLE-MARKER */
     </style>
     <script src='https://jspm.io/system.js'></script>
+    <!-- SHADERS-MARKER -->
     <!-- SCRIPTS-MARKER -->
   </head>
   <body>
