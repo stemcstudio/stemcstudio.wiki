@@ -116,6 +116,6 @@ in the `body` executes the contents of the `script.ts` file in your project. Not
 
 ## Other HTML Files
 
-You may have multiple HTML files in your project. Each file will be considered to be a possible entry-point to an application. STEMCstudio lets you pick which HTML file you would like to load in the output window.
+You may have multiple HTML files in your project. Each file will be considered to be a possible entry-point to an application. For example, some projects define a `tests.html` file as an entry point for running unit tests. STEMCstudio lets you pick which HTML file you would like to load in the output window.
 
 The `index.html` file is considered to be the *default* application for your STEMCstudio project.
