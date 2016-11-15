@@ -16,9 +16,9 @@ The following code shows a typical `index.html` file in a STEMCstudio project.
   <style>
   /* STYLE-MARKER */
   </style>
+  <script src="https://jspm.io/system.js"></script>
   <!-- SHADERS-MARKER -->
   <!-- SCRIPTS-MARKER -->
-  <script src="https://jspm.io/system.js"></script>
 </head>
 <body>
   <canvas id='canvas'></canvas>
