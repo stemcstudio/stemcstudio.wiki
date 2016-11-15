@@ -36,6 +36,9 @@ In STEMCstudio, you get to control where your code should be inserted into the H
 
 <table>
 <tr>
+<td>STYLES-MARKER</td><td>Dependencies resolved using package.json</td>
+</tr>
+<tr>
 <td>STYLE-MARKER</td><td>style.css</td>
 </tr>
 <tr>
