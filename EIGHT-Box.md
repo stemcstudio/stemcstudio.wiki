@@ -10,7 +10,7 @@ The easiest way to create a Box is by supplying no arguments to the Box construc
 /**
  * The box created does not yet have access to the graphics context.
  */
-const box = new EIGHT.Box()
+const box = new EIGHT.Box(engine)
 // Adding the box to the Scene gives it access to the graphics context. 
 scene.add(box)
 
