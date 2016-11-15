@@ -14,7 +14,7 @@ const engine = new EIGHT.Engine('canvas')
   .clearColor(0.1, 0.1, 0.1, 1.0);
 
 const vbo = engine.array(new Float32Array([0, 0, 0, 1, 1, 0, 0, 0]), EIGHT.Usage.STATIC_DRAW);
-const material = engine.material('vs', 'fs');
+const material = new EIGHT.HTMLScriptsMaterial(['vs', 'fs'], document, [], engine);
 
 const T = 4;
 const ω = 2 * Math.PI / T;
