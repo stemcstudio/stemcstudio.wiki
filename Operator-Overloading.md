@@ -2,7 +2,7 @@
 
 ### What is Operator Overloading?
 
-When you perform an arithmetic operation such as `2 + 2`, or `x + 1` where `x` is a `number` type, the JavaScript interpreter is able to quite happily perform the computation. But what happens if you want to define a mathematical object (such as a vector which is therefore not a primitive `number`), and you want that object to have sensible behavior when it interacts with mathematical operators in an operand position? In other words, what we are trying to do is to give the operator additional behavior when it is encountered with certain operands, which is why it is called *operator overloading*.
+When you perform an arithmetic operation such as `2 + 2`, or `x + 1` where `x` is a `number` type, the JavaScript interpreter is able to quite happily perform the computation. But what happens if you want to define a mathematical object (such as a vector which is therefore not a primitive `number`), and you want that object to have sensible behavior when it interacts with mathematical operators? In other words, what we are trying to do is to give the operator additional behavior when it is encountered with certain operands, which is why it is called *operator overloading*.
 
 ### How it Works
 
