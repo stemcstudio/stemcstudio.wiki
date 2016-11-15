@@ -30,7 +30,7 @@ This code would be transformed to:
 add(a, b)
 ```
 
-The `add` function takes two arguments `a`, and `b`. `add` is a standard function built into a library that is included by STEMCstudio if Operator Overloading is requested. The `add` function looks to see if `a` is an object and whether it has the special dunder method `__add__`. If so the `add` function executes the code:
+The `add` function takes two arguments `a`, and `b`. `add` is a standard function built into a library that is included by STEMCstudio if Operator Overloading is requested. The `add` function looks to see if `a` is an object and whether it has the special dunder method `__add__`. If so, the `add` function executes the code:
 
 ```javascript
 a.__add__(b)
