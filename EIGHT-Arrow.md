@@ -10,7 +10,7 @@ The easiest way to create an Arrow is by supplying no arguments to the Arrow con
 /**
  * The arrow created does not yet have access to the graphics context.
  */
-const arrow = new EIGHT.Arrow()
+const arrow = new EIGHT.Arrow(engine)
 // Adding the arrow to the Scene gives it access to the graphics context. 
 scene.add(arrow)
 
