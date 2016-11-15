@@ -89,7 +89,7 @@ const engine = new EIGHT.Engine('my-canvas')
 
 const ambients: EIGHT.Facet[] = [];
 
-const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
+const box = new EIGHT.Box(engine, {color: EIGHT.Color.green});
 
 engine.clear();
 
@@ -118,14 +118,14 @@ ambients.push(camera)
 const dirLight = new EIGHT.DirectionalLight();
 ambients.push(dirLight)
 
-const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
+const box = new EIGHT.Box(engine, {color: EIGHT.Color.green});
 
 engine.clear();
 
 box.render(ambients);
 ```
 
-Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `render` call for the `box`. Admittedly, there a lot going on behind the scenes, and I'll explain the inner working later in this tutorial (or elsewhere).
+Adding the `camera` and `dirLight` to the `ambients` array is how we get the perspective and illumination information to the `render` call for the `box`. Admittedly, there is a lot of mathematics going on behind the scenes, and I'll explain the inner workings in another article.
 
 Notice also that I set the `z` coordinate of the camera position, `eye`, to 5. The coordinate frame is a right-handed Cartesian system with the `x`-axis to the right, `y`-axis upwards, and the `z`-axis towards you. By default, the camera looks at the origin, so we're simply moving the camera back from the origin 5 units.
 
@@ -152,7 +152,7 @@ ambients.push(camera)
 const dirLight = new EIGHT.DirectionalLight();
 ambients.push(dirLight)
 
-const box = new EIGHT.Box({contextManager: engine, color: EIGHT.Color.green});
+const box = new EIGHT.Box(engine, {color: EIGHT.Color.green});
 
 /**
  * animate is the callback point for requestAnimationFrame.
