@@ -10,7 +10,7 @@ The easiest way to create a Sphere is by supplying no arguments to the Sphere co
 /**
  * The sphere created does not yet have access to the graphics context.
  */
-const sphere = new EIGHT.Sphere()
+const sphere = new EIGHT.Sphere(engine)
 // Adding the sphere to the Scene gives it access to the graphics context. 
 scene.add(sphere)
 
