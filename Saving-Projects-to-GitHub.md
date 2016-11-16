@@ -1,5 +1,3 @@
-# Saving Projects to GitHub
-
 ## Projects are saved as Gists
 
 STEMCstudio allows you to save your project as a GitHub Gist. A Gist is simply a collection of files that does not have any folders. STEMCstudio has made it a design principle that you should own your own content and the best way to do this is to store it in a proper code repository. A proper code repository will keep previous versions of your code, provide other features for collaboration or privacy, and will be safer from hackers than a proprietary database.
