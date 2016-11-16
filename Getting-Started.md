@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Browser of Choice
 
 If you are so impatient that you aren't going to read any further then remember one thing:
