@@ -1,5 +1,3 @@
-# Testing using Jasmine
-
 ## Overview
 
 Automated testing at various levels is an important feature of software projects. It can be used as both an assurance that the software is functioning correctly as well as the basis of a methodology for development. These methodologies are variously called Test Driven Development (TDD) or Behavior Driven Development (BDD) depending upon how the tests are written and what they test. In the context of STEMCstudio, automated tests can also provide a rubrik for student learning.
