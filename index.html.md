@@ -1,6 +1,4 @@
-# index.html
-
-# Overview
+## Overview
 
 The `index.html` file is a critical artifact in your STEMCstudio project. The `index.html` file is the first artifact that is loaded in the output window when you launch your project. 
 
