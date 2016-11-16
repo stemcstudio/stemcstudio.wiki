@@ -1,5 +1,3 @@
-# package.json
-
 ## General Purpose
 
 It is common to see a `package.json` file in many projects. This file serves as a kind of manifest describing the project. In some projects it is an essential technical artifact because it contains information that is necessary for the project to be used correctly. The `package.json` file is normally used in conjunction with the Node Package Manager (NPM).
