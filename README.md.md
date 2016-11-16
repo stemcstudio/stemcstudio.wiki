@@ -1,5 +1,3 @@
-# README.md
-
 ## Best Practice
 
 Adding a `README.md` file to your STEMCstudio project is not mandatory, but is a best practice in most software development. The `README.md` is usually used to describe your project to someone who is not familiar with the details.
