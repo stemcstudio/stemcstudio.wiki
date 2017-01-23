@@ -19,7 +19,7 @@ STEMCstudio is a general-purpose online computing environment that has been desi
 
 * TypeScript language with __optional typing__ providing __syntax and semantic checking, and context assistance__.
 * __Online and in-browser__ minimizing setup effort and requiring __no install__.
-* __GutHub integration__ for __archiving student portfolio__.
+* __GitHub integration__ for __archiving student portfolio__.
 * __Multi-module/file__ projects for optimal __code organization and reuse__.
 * __README__ markdown file for __instructor and student notes__.
 * __Publish/Search__ capability for __program discovery__.
