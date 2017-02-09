@@ -29,7 +29,7 @@ Expressing Ideas through Computational Modeling
 ## Features and Benefits
 
 * TypeScript language with __optional typing__ providing __syntax and semantic checking, and context assistance__ in an Integrated Intelligent Development Environment.
-* __Mainstream__ Programming Language with extensive __Community__ support.
+* __Mainstream__ Programming Language (TypeScript) with extensive __Community and Microsoft__ support.
 * __Multi-module/file__ projects for optimal __code organization and reuse__.
 * __Online and in-browser__ minimizing setup effort and requiring __no install__.
 * __Side-by-Side__ code and output to minimize context switching. 
