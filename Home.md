@@ -4,6 +4,10 @@ Welcome to the STEMCstudio wiki!
 
 This is the official documentation for https://www.stemcstudio.com
 
+## STEMCstudio in a nutshell.
+
+STEMCstudio is a modern, general-purpose, online programming environment that has been designed for STEM Computing.
+
 ## STEMCstudio vision
 
 Expressing Ideas through Computational Modeling
@@ -15,11 +19,6 @@ Expressing Ideas through Computational Modeling
 * Support the modernization of the mathematics and science curriculum.
 * Support learning fundamentals and essential subject elements.
 * Support access for all.
-
-## STEMCstudio in a nutshell.
-
-STEMCstudio is a general-purpose online computing environment that has been designed with the following goals:
-
 * Make __mathematical and physical modeling__ an __active learning__ experience.
 * Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
 * Support an __integrated__ __computing__ and __STEM__ curriculum.
