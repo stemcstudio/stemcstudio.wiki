@@ -4,6 +4,18 @@ Welcome to the STEMCstudio wiki!
 
 This is the official documentation for https://www.stemcstudio.com
 
+## STEMCstudio vision
+
+Expressing Ideas through Computational Modeling
+
+## STEMCstudio philosophy and goals
+
+* Computers are about insight, not just numbers.
+* Leverage the synergies between computing, mathematics, and physics to make the whole student learning experience more satisfying and productive.
+* Support the modernization of the mathematics and science curriculum.
+* Support learning fundamentals and essential subject elements.
+* Support access for all.
+
 ## STEMCstudio in a nutshell.
 
 STEMCstudio is a general-purpose online computing environment that has been designed with the following goals:
