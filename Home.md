@@ -40,7 +40,7 @@ Expressing Ideas through Computational Modeling
 * __Publish/Search__ capability for __program discovery__ (STEMC arXiv).
 * __Realtime distributed collaborative editing__ for __mentoring and teamwork__.
 * __Multi-programming-language__ (HTML, GLSL shaders, TypeScript, CSS, JSON) for __flexibility__.
-* __Graphics Processor Unit__ programming using GLSL shaders and __WebGL__ support.
+* __Graphics Processor Unit__ (GPU) programming using GLSL shaders and __WebGL__ support.
 * Dedicated libraries for __3D Computer Graphics__.
 * Dedicated libraries for __Physics, S.I. Units, Physics Engine, and Graphs__ for __rapid prototyping__.
 * Dedicated libraries for __Geometric Algebra__ for 21st Century __geometry__.
