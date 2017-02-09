@@ -14,11 +14,11 @@ Expressing Ideas through Computational Modeling
 
 ## STEMCstudio philosophy and goals
 
-* Computers are about insight, not just numbers.
-* Leverage the synergies between computing, mathematics, and physics to make the whole student learning experience more satisfying and productive.
-* Support the modernization of the mathematics and science curriculum.
-* Support learning fundamentals and essential subject elements.
-* Support access for all.
+* Computers are about __insight__, not just numbers.
+* __Leverage the synergies__ between computing, mathematics, and physics to make the whole student learning experience more satisfying and productive.
+* Support the __modernization__ of the mathematics and science curriculum.
+* Support learning __fundamentals__ and essential subject elements.
+* Support __access for all__.
 * Make __mathematical and physical modeling__ an __active learning__ experience.
 * Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
 * Support an __integrated__ __computing__ and __STEM__ curriculum.
