@@ -6,7 +6,7 @@ This is the official documentation for https://www.stemcstudio.com
 
 ## STEMCstudio in a nutshell.
 
-STEMCstudio is a modern, general-purpose, online programming environment that has been designed for STEM Computing.
+STEMCstudio is a modern, general-purpose, online programming environment that has been designed for STEM Computing to enhance Mathematical, Physical, and Computational Thinking.
 
 ## STEMCstudio vision
 
