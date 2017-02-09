@@ -33,7 +33,7 @@ Expressing Ideas through Computational Modeling
 * __Multi-module/file__ projects for optimal __code organization and reuse__.
 * __Online and in-browser__ minimizing setup effort and requiring __no install__.
 * __Side-by-Side__ code and output to minimize context switching. 
-* __General Purpose__ Web-Based Program for __utility__ and __relevancy__.
+* __General Purpose__ Web-Based Programming paradigm for __utility__ and __relevancy__.
 * __GitHub integration__ for __archiving student portfolio__ and __ownership__.
 * __Integrated Testing Framework__ (Jasmine) for student __feedback__.
 * __README__ markdown file for __instructor and student notes__.
