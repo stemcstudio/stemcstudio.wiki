@@ -93,14 +93,10 @@ trackball.subscribe(engine.canvas)
 const body = new Box(engine, {color: EIGHT.Color.green})
 scene.add(body)
 
-// const stats = new Stats()
-// document.body.appendChild(stats.dom)
-
 /**
  * Animates the scene.
  */
 const animate = function(timestamp: number) {
-  // stats.begin()
   engine.clear()
 
   trackball.update()
@@ -112,7 +108,6 @@ const animate = function(timestamp: number) {
   // properties of your scene objects here...
 
   scene.draw(ambients)
-  // stats.end()
   requestAnimationFrame(animate)
 }
 
