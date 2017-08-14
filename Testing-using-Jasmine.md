@@ -8,10 +8,10 @@ You write a *specification* that describes how you code should work. This specif
 
 ## Recipie
 
-Suppose you have a simple `Vector` class that you want to test in a file called `Vector.ts`.
+Suppose you have a simple `Vector` class that you want to test in a file called `vector.ts`.
 
 ```typescript
-export default class Vector {
+export class Vector {
     constructor(public x: number, public y: number) {
     }
     get magnitude(): number {
@@ -20,12 +20,12 @@ export default class Vector {
 }
 ```
 
-You would write some Jasmine tests and, by convention, put them in a companion file called `Vector.spec.ts`:
+You would write some Jasmine tests and, by convention, put them in a companion file called `vector.spec.ts`:
 
 ```typescript
-import Vector from './Vector'
+import { Vector } from './vector'
 
-export default function() {
+export function vectorSpec() {
     describe("constructor", function() {
         it("should initialize coordinates", function() {
             const v = new Vector(2, 3)
@@ -50,7 +50,7 @@ export default function() {
 }
 ```
 
-Notice how this file pulls in the `Vector` class as the default export from the `Vector` module. There is no need to import Jasmine. Jasmine is available in the global scope providing you have selected it as a dependency in your project `Settings` dialog. Notice also that I have architected this file to export an anonymous function that is going to be called by the *test runner*.
+Notice how this file pulls in the `Vector` class as a named export from the `./vector` module. There is no need to import Jasmine. Jasmine is available in the global scope providing you have selected it as a dependency in your project `Settings` dialog. Notice also that this file exports a `vectorSpec` function that is going to be called by the *test runner*.
 
 You now need a way to execute your tests, a *test runner*. In STEMCstudio we keep this really simple by making a new application in the same STEMCstudio project.
 
@@ -64,7 +64,7 @@ Create an HTML file called `tests.html`:
     <style>
     /* STYLE-MARKER */
     </style>
-    <script src='https://jspm.io/system.js'></script>
+    <script src='https://jspm.io/system@0.19.34.js'></script>
     <!-- SHADERS-MARKER -->
     <!-- SCRIPTS-MARKER -->
   </head>
@@ -73,7 +73,8 @@ Create an HTML file called `tests.html`:
     // CODE-MARKER
     </script>
     <script>
-        System.import('./tests.js')
+    System.defaultJSExtensions = true
+    System.import('./tests')
     </script>
   </body>
 </html>
@@ -84,7 +85,7 @@ The only real difference between this file and your typical `index.html` is that
 The `tests.ts` is your testing harness. It contains some incantations that I won't explain here and are best understood, IMHO, by digging into the Jasmine code. 
 
 ```typescript
-import Vector from './Vector.spec'
+import { vectorSpec } from './vector.spec'
 
 window['jasmine'] = jasmineRequire.core(jasmineRequire)
 
@@ -108,7 +109,7 @@ env.addReporter(htmlReporter)
 
 DomReady.ready(function() {
   htmlReporter.initialize()
-  describe("Vector", Vector)
+  describe("Vector", vectorSpec)
   env.execute()
 })
 
@@ -116,14 +117,16 @@ DomReady.ready(function() {
  * Helper function for extending the properties on objects.
  */
 export default function extend<T>(destination: T, source: any): T {
-    for (let property in source) {
-        destination[property] = source[property]
+    for (const property in source) {
+        if (source.hasOwnProperty(property)) {
+            (<any>destination)[property] = source[property]
+        }
     }
     return destination
 }
 ```
 
-Most of this file is boilerplate that never changes. The only customization points are the imports at the top and the `describe("Vector", Vector);` line. If you want to test other modules, simply import the appropriate specification file at the top and add an appropriate `describe("Foo", Foo)` call.
+Most of this file is boilerplate that never changes. The only customization points are the imports at the top and the `describe("Vector", vectorSpec);` line. If you want to test other modules, simply import the appropriate specification file at the top and add an appropriate `describe("Foo", fooSpec)` call.
 
 Be sure to include `DomReady` as a dependency in the `Settings` dialog for your project.
 
