@@ -18,7 +18,7 @@
 * [Using External Libraries](https://github.com/stemcstudio/stemcstudio/wiki/Using-External-JavaScript-Libraries)
 * [Keyboard Shortcuts](https://github.com/stemcstudio/stemcstudio/wiki/Keyboard-Shortcuts)
 
-**EIGHT**
+**davinci-eight**
 
 Basic
 
