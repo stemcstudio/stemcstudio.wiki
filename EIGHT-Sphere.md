@@ -10,7 +10,7 @@ The easiest way to create a Sphere is by supplying no arguments to the Sphere co
 /**
  * The sphere created does not yet have access to the graphics context.
  */
-const sphere = new EIGHT.Sphere(engine)
+const sphere = new Sphere(engine)
 // Adding the sphere to the Scene gives it access to the graphics context. 
 scene.add(sphere)
 
@@ -26,7 +26,7 @@ scene.draw(ambients)
 // The default radius is 1.
 sphere.radius = 0.5
 // The default color is not defined.
-sphere.color = EIGHT.Color.yellow
+sphere.color = Color.yellow
 // The position of the sphere is given by the uppercase `X` (vector) property.
 // The position corresponds to the center of the sphere.
 sphere.X = e1
@@ -43,14 +43,14 @@ The most efficient way to render multiple spheres is to create *one* `Sphere` gr
  * Providing the contextManager allows the sphere to be drawn independently of a Scene.
  * This is because the contextManager provides access to the graphics context.
  */
-const sphere = new EIGHT.Sphere({contextManager: engine})
+const sphere = new Sphere(engine)
 
 // In the animation callback function ...
-sphere.color = EIGHT.Color.red
+sphere.color = Color.red
 sphere.X = -0.5 * e1
 sphere.render(ambients);
 
-sphere.color = EIGHT.Color.blue
+sphere.color = Color.blue
 sphere.X = +0.5 * e1
 sphere.render(ambients);
 ```
@@ -58,17 +58,17 @@ sphere.render(ambients);
 ### Creating a solid Sphere 
 
 ```typescript
-const sphere = new EIGHT.Sphere({contextManager: engine, k: 2})
+const sphere = new Sphere(engine, {mode: 'mesh'})
 ```
 
 ### Creating a wireFrame Sphere
 
 ```typescript
-const sphere = new EIGHT.Sphere({contextManager: engine, k: 1})
+const sphere = new EIGHT.Sphere(engine, {mode: 'wire'})
 ```
 
 ### Creating a point Sphere
 
 ```typescript
-const sphere = new EIGHT.Sphere({contextManager: engine, k: 0})
+const sphere = new EIGHT.Sphere(engine, {mode: 'points'})
 ```
