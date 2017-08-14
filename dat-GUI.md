@@ -19,7 +19,7 @@ I have used dat.GUI in several ways. Here are some examples.
 The following example allows me to modify the coordinates of the position of a Box.
 
 ```typescript
-const box = new EIGHT.Box(...)
+const box = new Box(...)
 
 const gui = new dat.GUI()
 gui.add(box.X, 'x', -1, +1)
