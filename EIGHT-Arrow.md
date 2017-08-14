@@ -7,6 +7,7 @@
 The easiest way to create an Arrow is by supplying no arguments to the Arrow constructor.
 
 ```typescript
+import { Arrow } from 'davinci-eight'
 /**
  * The arrow created does not yet have access to the graphics context.
  */
@@ -26,7 +27,7 @@ scene.draw(ambients)
 // The default vector is e2.
 arrow.h = 0.5
 // The default color is not defined.
-arrow.color = EIGHT.Color.yellow
+arrow.color = Color.yellow
 // The position of the arrow is given by the uppercase `X` (vector) property.
 // The position corresponds to the tail of the arrow.
 arrow.X = e1
@@ -43,14 +44,14 @@ The most efficient way to render multiple arrows is to create *one* `Arrow` grap
  * Providing the contextManager allows the arrow to be drawn independently of a Scene.
  * This is because the contextManager provides access to the graphics context.
  */
-const arrow = new EIGHT.Arrow({contextManager: engine})
+const arrow = new Arrow(engine)
 
 // In the animation callback function ...
-arrow.color = EIGHT.Color.red
+arrow.color = Color.red
 arrow.X = -0.5 * e1
 arrow.render(ambients);
 
-arrow.color = EIGHT.Color.blue
+arrow.color = Color.blue
 arrow.X = +0.5 * e1
 arrow.render(ambients);
 ```
