@@ -24,7 +24,7 @@ Do take advantage of this User Guide. I've tried to keep it short, to the point,
 
 There are also plenty of resources on the Web. Chances are that someone else in the world has written about what you are interestred in or encountered the same problem. Use several sources to ensure that uncurated material is accurate and try to find an authorative source that suits your style of learning. 
 
-## How to create a New Project
+## How to create a Project
 
-You could start a project from scratch by manually adding all files to a completely empty project (`Code Now` creates an empty project). But you would also have to pay careful attention to the contents of files to make sure that they are compatible with STEMCstudio. An easier way is to use the `New Project` menu option to create the boilerplate for your project. You can then quickly move on to what is specific to your application. There are no great mysteries or complexities in how a project in STEMCstudio works; everything is contained in this User Guide. This means that you will quickly learn how to bend the boilerplate to your will!  
+You can start by either creating a new project (*Code Now* button from the home page) or by copying an existing project and modifying it.
 
