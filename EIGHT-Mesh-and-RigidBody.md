@@ -1,6 +1,6 @@
 ## Overview
 
-The data that is sent to the WebGL graphics pipeline must be processed by a compatible `WebGLProgram`. In the EIGHT library, the data will often be encapsulated in a `Geometry` object and the program in a `Material` object. Because these two concepts must be compatible, or matched pairs, it makes sense to put them together in a container. In EIGHT, this container for `Geometry` and `Material` is called a `Mesh`.
+The data that is sent to the WebGL graphics pipeline must be processed by a compatible `WebGLProgram`. In the davinci-eight library, the data will often be encapsulated in a `Geometry` object and the program in a `Material` object. Because these two concepts must be compatible, or matched pairs, it makes sense to put them together in a container. In davinci-eight, this container for `Geometry` and `Material` is called a `Mesh`.
 
 ## Mesh
 
