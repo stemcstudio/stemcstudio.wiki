@@ -1,7 +1,9 @@
 A Grid is commonly used as a reference backdrop. The default Grid lies in the xy-plane. If all default parameters were explicitly provided, the construction would appear as follows.
  
 ```typescript
-const grid = new EIGHT.Grid(engine, {
+import { Grid } from 'davinci-eight'
+
+const grid = new Grid(engine, {
   uMin: -1,
   uMax: +1,
   uSegments: 10,
@@ -25,6 +27,6 @@ The `k` (simplex) value may be 0, 1, or 2. The default value of 1 creates a grid
 
 When the `k` value is 2 (surface), the `aNormal` property in the constructor should be used to define the surface normals.
 
-The EIGHT library also provides `GridXY`, `GridYZ`, and `GridZX` as convenient ways to create line grids in the respective planes.
+The 'davinci-eight' library also provides `GridXY`, `GridYZ`, and `GridZX` as convenient ways to create line grids in the respective planes.
 
 The `aColor` parameter may be used to create a grid whose color varies from place to place.
