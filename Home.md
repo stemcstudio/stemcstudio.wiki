@@ -6,27 +6,15 @@ This is the official documentation for https://www.stemcstudio.com
 
 ## STEMCstudio vision
 
-Expressing and Clarifying Mathematical and Physical Ideas through Computational Modeling.
+Expressing and clarifying mathematical and physical ideas through computational modeling.
 
 ## STEMCstudio in a nutshell.
 
-STEMCstudio is a revolutionary web-based live-programming environment that has been optimized for scientific and educational computing to enhance Mathematical, Physical, and Computational Learning. STEMCstudio goes beyond introductory programming environments by providing a sophisticated and scalable development experience that allows larger, more complex, computational projects to be tackled without the software engineering hassles of building and deployment. The remarkable and distinguishing features that make this possible are IntelliSense, Modular Programming, and seamless 3rd party library integration.  
-
-## STEMCstudio philosophy and goals
-
-* Computers are about __insight__, not just numbers.
-* __Leverage the synergies__ between computing, mathematics, and physics to make the whole student learning experience more satisfying and productive.
-* Support the __modernization__ of the mathematics and science curriculum.
-* Support learning __fundamentals__ and essential subject elements.
-* Support __access for all__.
-* Make __mathematical and physical modeling__ an __active learning__ experience.
-* Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
-* Support an __integrated__ __computing__ and __STEM__ curriculum.
-* __Consolidate__ the __tools__ needed for computing across all STEM disciplines, __reducing cognitive load__ for students and teachers alike.
-* Support new ways of teaching __Geometry__ and __Geometric Algebra__ by using __3D Computer Graphics__.
-* Introduce __modern software development best practices__ to the student.
+STEMCstudio is a revolutionary web-based live-programming environment that has been optimized for scientific and educational computing to enhance mathematical, physical, and computational learning. STEMCstudio goes beyond introductory programming environments by providing a sophisticated and scalable - yet easy to use - development experience that allows larger, more complex, computational projects to be tackled without the software engineering hassles of building and deployment. The remarkable and distinguishing features that make this possible are IntelliSense, Modular Programming, and seamless 3rd party library integration. STEMCstudio is ideal for advanced high-school students, undergraduate students, educators and researchers.   
 
 ## Features and Benefits
+
+STEMCstudio has many other features that have been thoughtfully integrated to enhance the learning environment.
 
 * TypeScript language with __optional typing__ providing __syntax and semantic checking, and context assistance__ in an __Integrated Intelligent Development Environment__.
 * __Mainstream__ Programming Language (TypeScript) with extensive __Community and Microsoft__ support.
@@ -51,6 +39,20 @@ STEMCstudio is a revolutionary web-based live-programming environment that has b
 * __Geogebra__-like __scripting and diagramming__ capability using JSXGraph.
 * __URL sharing__ of projects.
 * Developed with modern tooling to be __responsive to change requests__.
+
+## STEMCstudio philosophy and goals
+
+* Computers are about __insight__, not just numbers.
+* __Leverage the synergies__ between computing, mathematics, and physics to make the whole student learning experience more satisfying and productive.
+* Support the __modernization__ of the mathematics and science curriculum.
+* Support learning __fundamentals__ and essential subject elements.
+* Support __access for all__.
+* Make __mathematical and physical modeling__ an __active learning__ experience.
+* Support a __constructive__, __modeling__ and __inquiry-based__ pedagogy.
+* Support an __integrated__ __computing__ and __STEM__ curriculum.
+* __Consolidate__ the __tools__ needed for computing across all STEM disciplines, __reducing cognitive load__ for students and teachers alike.
+* Support new ways of teaching __Geometry__ and __Geometric Algebra__ by using __3D Computer Graphics__.
+* Introduce __modern software development best practices__ to the student.
 
 ## A Brief History
 
