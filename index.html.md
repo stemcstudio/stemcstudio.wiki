@@ -14,7 +14,7 @@ The following code shows a typical `index.html` file in a STEMCstudio project.
   <style>
   /* STYLE-MARKER */
   </style>
-  <script src="https://jspm.io/system.js"></script>
+  <script src="https://jspm.io/system@0.19.34.js"></script>
   <!-- SHADERS-MARKER -->
   <!-- SCRIPTS-MARKER -->
 </head>
@@ -23,7 +23,10 @@ The following code shows a typical `index.html` file in a STEMCstudio project.
   <script>
   // CODE-MARKER
   </script>
-  <script>System.import('./script.js')</script>
+  <script>
+  System.defaultJSExtensions = true
+  System.import('./script')
+  </script>
 </body>
 </html>
 ```
@@ -99,7 +102,7 @@ When you write code in STEMCstudio you will often be using the TypeScript langua
 The script tag
 
 ```html
-<script src="https://jspm.io/system.js"></script>
+<script src="https://jspm.io/system@0.19.34.js"></script>
 ```
 
 in the `head` tag loads the `System` loader, instantiating a global variable called `System`.
@@ -107,10 +110,19 @@ in the `head` tag loads the `System` loader, instantiating a global variable cal
 The script tag
 
 ```html
-<script>System.import('./script.js')</script>
+<script>
+System.defaultJSExtensions = true
+System.import('./script')
+</script>
 ```
 
-in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension. Remember, your TypeScript file is automatically transpiled into JavaScript for you!
+in the `body` executes the contents of the `script.ts` file in your project. Notice that the name used in the import has the JavaScript, `js`, extension, but the file in your project has the TypeScript, `ts`, extension. Remember, your TypeScript file is automatically transpiled into JavaScript for you! The statement
+
+```javascript
+System.defaultJSExtensions = true
+```
+
+allows you to omit the `js` extension when importing internal modules anywhere in your project. 
 
 ## Other HTML Files
 
