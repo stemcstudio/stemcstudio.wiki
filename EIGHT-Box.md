@@ -7,10 +7,11 @@
 The easiest way to create a Box is by supplying no arguments to the Box constructor.
 
 ```typescript
+import { Box } from 'davinci-eight' 
 /**
  * The box created does not yet have access to the graphics context.
  */
-const box = new EIGHT.Box(engine)
+const box = new Box(engine)
 // Adding the box to the Scene gives it access to the graphics context. 
 scene.add(box)
 
@@ -30,7 +31,7 @@ box.height = 0.5
 // The default depth is 1.
 box.depth = 0.5
 // The default color is not defined.
-box.color = EIGHT.Color.yellow
+box.color = Color.yellow
 // The position of the box is given by the uppercase `X` (vector) property.
 // The position corresponds to the center of the box.
 box.X = e1
@@ -47,14 +48,14 @@ The most efficient way to render multiple boxes is to create *one* `Box` graphic
  * Providing the contextManager allows the box to be drawn independently of a Scene.
  * This is because the contextManager provides access to the graphics context.
  */
-const box = new EIGHT.Box({contextManager: engine})
+const box = new Box(engine)
 
 // In the animation callback function ...
-box.color = EIGHT.Color.red
+box.color = Color.red
 box.X = -0.5 * e1
 box.render(ambients);
 
-box.color = EIGHT.Color.blue
+box.color = Color.blue
 box.X = +0.5 * e1
 box.render(ambients);
 ```
@@ -62,17 +63,17 @@ box.render(ambients);
 ### Creating a solid Box 
 
 ```typescript
-const box = new EIGHT.Box({contextManager: engine, k: 2})
+const box = new EIGHT.Box(engine, {mode: 'mesh'})
 ```
 
 ### Creating a wireFrame Box
 
 ```typescript
-const box = new EIGHT.Box({contextManager: engine, k: 1})
+const box = new EIGHT.Box(engine, {mode: 'wire'})
 ```
 
 ### Creating a point Box
 
 ```typescript
-const box = new EIGHT.Box({contextManager: engine, k: 0})
+const box = new EIGHT.Box(engine, {mode: 'point'})
 ```
