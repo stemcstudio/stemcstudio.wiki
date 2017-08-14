@@ -43,7 +43,7 @@ Most of the following HTML code is standard, the crucial difference is the addit
     <style>
     /* STYLE-MARKER */
     </style>
-    <script src="https://jspm.io/system.js"></script>
+    <script src="https://jspm.io/system@0.19.34.js"></script>
     <!-- SHADERS-MARKER -->
     <!-- SCRIPTS-MARKER -->
   </head>
@@ -53,7 +53,8 @@ Most of the following HTML code is standard, the crucial difference is the addit
     // CODE-MARKER
     </script>
     <script>
-    System.import('./index.js')
+    System.defaultJSExtensions = true
+    System.import('./index')
     </script>
   </body>
 </html>
@@ -62,28 +63,34 @@ Most of the following HTML code is standard, the crucial difference is the addit
 ## Sample Script
 
 ```typescript
-const engine = new EIGHT.Engine('my-canvas')
+import { Engine, Capability, Scene } from 'davinci-eight'
+import { Facet, PerspectiveCamera, DirectionalLight } from 'davinci-eight'
+import { Box } from 'davinci-eight'
+import { Color } from 'davinci-eight'
+import { TrackballControls } from 'davinci-eight'
+
+const engine = new Engine('my-canvas')
   .size(600, 600)
   .clearColor(0.1, 0.1, 0.1, 1.0)
-  .enable(EIGHT.Capability.DEPTH_TEST)
+  .enable(Capability.DEPTH_TEST)
 
 const scene = new EIGHT.Scene(engine)
 
-const ambients: EIGHT.Facet[] = []
+const ambients: Facet[] = []
 
-const camera = new EIGHT.PerspectiveCamera()
+const camera = new PerspectiveCamera()
 camera.eye.scale(5)
 ambients.push(camera)
 
-const dirLight = new EIGHT.DirectionalLight()
+const dirLight = new DirectionalLight()
 ambients.push(dirLight)
 
-const trackball = new EIGHT.TrackballControls(camera, window)
+const trackball = new TrackballControls(camera, window)
 trackball.subscribe(engine.canvas)
 
 // Create drawables such as Arrow, Box, Curve, Grid, Sphere, Cylinder.
 // Add them to the scene here...
-const body = new EIGHT.Box(engine, {color: EIGHT.Color.green})
+const body = new Box(engine, {color: EIGHT.Color.green})
 scene.add(body)
 
 // const stats = new Stats()
