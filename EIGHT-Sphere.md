@@ -2,8 +2,6 @@
 
 [Sphere Example](https://www.stemcstudio.com/#/gists/5c58e76429c8679e80fb6c7722ed5b7e)
 
-<iframe width="560" height="315" src="https://www.stemcstudio.com/#/gists/5c58e76429c8679e80fb6c7722ed5b7e" frameborder="0"></iframe>
-
 ### Easiest way to create a Sphere
 
 The easiest way to create a Sphere is by supplying no arguments to the Sphere constructor.
