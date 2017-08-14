@@ -4,13 +4,13 @@ Welcome to the STEMCstudio wiki!
 
 This is the official documentation for https://www.stemcstudio.com
 
-## STEMCstudio in a nutshell.
-
-STEMCstudio is a modern, general-purpose, online programming environment that has been designed for STEM Computing to enhance Mathematical, Physical, and Computational Thinking.
-
 ## STEMCstudio vision
 
-Expressing Ideas through Computational Modeling
+Expressing and Clarifying Mathematical and Physical Ideas through Computational Modeling.
+
+## STEMCstudio in a nutshell.
+
+STEMCstudio is a revolutionary web-based live-programming environment that has been optimized for scientific and educational computing to enhance Mathematical, Physical, and Computational Learning. STEMCstudio goes beyond introductory programming environments by providing a sophisticated and scalable development experience that allows larger, more complex, computational projects to be tackled without the software engineering hassles of building and deployment. The remarkable and distinguishing features that make this possible are IntelliSense, Modular Programming, and seamless 3rd party library integration.  
 
 ## STEMCstudio philosophy and goals
 
