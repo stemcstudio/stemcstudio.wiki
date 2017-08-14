@@ -14,6 +14,7 @@ The following code shows a typical `index.html` file in a STEMCstudio project.
   <style>
   /* STYLE-MARKER */
   </style>
+  <!-- The (temporary) System shim. Will not be required when all browsers support the System module loader -->
   <script src="https://jspm.io/system@0.19.34.js"></script>
   <!-- SHADERS-MARKER -->
   <!-- SCRIPTS-MARKER -->
@@ -50,6 +51,9 @@ In STEMCstudio, you get to control where your code should be inserted into the H
 </tr>
 <tr>
 <td>CODE-MARKER</td><td>Files with a ts extension</td>
+</tr>
+<tr>
+<td>SYSTEM-SHIM-MARKER</td><td>May be used instead of the script tag to obtain the System shim.</td>
 </tr>
 </table>
 
