@@ -54,7 +54,7 @@ STEMCstudio has many other features that have been thoughtfully integrated to en
 * Support new ways of teaching __Geometry__ and __Geometric Algebra__ by using __3D Computer Graphics__.
 * Introduce __modern software development best practices__ to the student.
 
-## A Brief History od STEMCstudio development
+## A Brief History of STEMCstudio development
 
 STEMCstudio began in 2010 as a quest to create visualization software for Geometric Algebra, the 21st Century mathematical notation for geometric concepts. It quickly became apparent that the available technologies (Java, Scala, OpenGL) created a software engineering barrier to entry for potential STEM students.
 
