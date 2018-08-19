@@ -1,0 +1,1 @@
+When using a Chrome browser to display WebGL you may encounter problems.
