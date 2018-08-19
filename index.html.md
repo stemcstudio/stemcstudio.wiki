@@ -7,57 +7,28 @@ The `index.html` file is a critical artifact in your STEMCstudio project. The `i
 The following code shows a typical `index.html` file in a STEMCstudio project.
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html>
+
 <head>
-  <!-- STYLES-MARKER --> 
-  <style>
-  /* STYLE-MARKER */
-  </style>
-  <!-- The (temporary) System shim. Will not be required when all browsers support the System module loader -->
-  <script src="https://jspm.io/system@0.19.34.js"></script>
-  <!-- SHADERS-MARKER -->
-  <!-- SCRIPTS-MARKER -->
+    <base href='/'>
+    <script src='https://jspm.io/system@0.19.34.js'></script>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <canvas id='canvas'></canvas>
-  <script>
-  // CODE-MARKER
-  </script>
-  <script>
-  System.defaultJSExtensions = true
-  System.import('./script')
-  </script>
+    <canvas id='canvas'></canvas>
+    <script>
+        System.defaultJSExtensions = true
+        System.import('./index')
+    </script>
 </body>
+
 </html>
+
 ```
 
 ## Code Insertion
-
-In STEMCstudio, you get to control where your code should be inserted into the HTML file so that it may be executed. The insertion points are marked by special upper-case comments that are replaced as follows:
-
-<table>
-<tr>
-<td>STYLES-MARKER</td><td>Dependencies resolved using package.json</td>
-</tr>
-<tr>
-<td>STYLE-MARKER</td><td>style.css</td>
-</tr>
-<tr>
-<td>SHADERS-MARKER</td><td>Files with a glsl extension</td>
-</tr>
-<tr>
-<td>SCRIPTS-MARKER</td><td>Dependencies resolved using package.json</td>
-</tr>
-<tr>
-<td>CODE-MARKER</td><td>Files with a ts extension</td>
-</tr>
-<tr>
-<td>SYSTEM-SHIM-MARKER</td><td>May be used instead of the script tag to obtain the System shim.</td>
-</tr>
-</table>
-
-### SHADERS-MARKER
 
 If you are not writing WebGL shader programs you can skip this section.
 
@@ -99,7 +70,7 @@ Notice that the part of the filename before the prefix becomes the identier of t
 
 The `type` attribute of the script tag is determined by looking for the `gl_Position` or `gl_FragColor` in the content of the GLSL file. The corresponding type values ae `x-shader/x-vertex` and `x-shader/x-fragment`. These values are merely convention. The `type` attribute exists to prevent the browser from trying to interpret the script tag contents as JavaScript.
 
-### CODE-MARKER
+### TypeScript 
 
 When you write code in STEMCstudio you will often be using the TypeScript language. However, modern web browsers only know how to execute JavaScript code. STEMCstudio ensures that TypeScript source files are transpiled by the TypeScript compiler into JavaScript and wrapped in module loading code called the `System.register` format. The wrapping of the code makes it easy for you to create modules of code.
 
