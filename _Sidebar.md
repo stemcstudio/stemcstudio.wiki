@@ -17,7 +17,7 @@
 * [Operator Overloading](https://github.com/stemcstudio/stemcstudio/wiki/Operator-Overloading)
 * [Using External Libraries](https://github.com/stemcstudio/stemcstudio/wiki/Using-External-JavaScript-Libraries)
 * [Keyboard Shortcuts](https://github.com/stemcstudio/stemcstudio/wiki/Keyboard-Shortcuts)
-* [WebGL not working on Mac using Chrome](https://githb.com/stemcstudio/wiki/Fixing-WebGL-issues-when-using-Chrome-on-Mac)
+* [WebGL not working on Mac using Chrome](https://githb.com/stemcstudio/stemcstudio/wiki/Fixing-WebGL-issues-when-using-Chrome-on-Mac)
 
 **davinci-eight**
 
