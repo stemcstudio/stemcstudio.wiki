@@ -26,13 +26,26 @@ You may verify that your application has been prepared correctly by changing the
 
 ## Embedding the application and using the STEMCviewer
 
-We are now ready to create the HTML that will embed your application in your web page or LMS.
+We are now ready to create the HTML that will embed your application in your web page or LMS. The HTML incantation that you will need looks something like the following, and may be copied as a starting point:
 
 ```html
-    <iframe id='foobar' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-ID-HERE" frameborder="0"></iframe>
+    <iframe id='my-app' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-ID-HERE" frameborder="0"></iframe>
 ```
 
+### Customization and Explanation of the `iframe` HTML tag.
+1. We're creating an HTMLIFrameElement by using the `<iframe>` opening tag. Make sure that you close the tag with `</iframe>`.
+2. We'll set a unique identifier (on the web page) for this element by using the `id` attribute. We will need this later to refer to the HTMLIFrameElement instance.
+3. Set the `width` and `height` appropriate to your application.
+4. Set the `src` attribute to use the STEMCviewer to load your application. This is the almost the same as the STEMCstudio URL, but with the change of the word 'studio' to 'viewer'.
+5. Setting the `frameborder` application hides the standard border that is applied to the frame by default.
+
+After you have performed these steps, your application should be running in your Web Page or LMS host page. 
+
+
 ## Sending a message from the application to the Web Page
+
+
+
 ## Receiving the message in the Web Page
 ## Sending a message from the Web Page to the application
 ## Receiving the message in the application
@@ -40,3 +53,5 @@ We are now ready to create the HTML that will embed your application in your web
 # Solution Details
 
 ## The Prepared Application
+
+# Tips and Tricks
