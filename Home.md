@@ -120,9 +120,11 @@ Browsers intentionally sandbox the execution environment by preventing access to
 
 A futher benefit of saving code to the GitHub cloud is the creation of a permanent URL which allows projects to be shared by sharing the URL.  
 
-## Publishing, Searching, and the STEMC arXiv
+## Publishing, Searching, and the STEMC arXiv (temporarily removed)
 
-Having your code safely tucked away in your own GitHub account is all very well, but how can others users search and find your interesting projects? STEMCstudio introduces a publishing paradigm called the STEMC arXiv (the X is to be pronounce like Chi). You may publish your projects to this archive. This means that your project will be indexed based upoin its title, the author name, and keywords, establishing a searchable link to your GitHub Gist project (the archive does not store your project content). 
+Having your code safely tucked away in your own GitHub account is all very well, but how can others users search and find your interesting projects? STEMCstudio introduces a publishing paradigm called the STEMC arXiv (the X is to be pronounce like Chi). You may publish your projects to this archive. This means that your project will be indexed based upon its title, the author name, and keywords, establishing a searchable link to your GitHub Gist project (the archive does not store your project content).
+
+This feature was withdrawn because it did not offer a way to satisfactorily curate examples. A new design is anticipated to allow educators to share and find useful examples.   
 
 ## Age 10 to 100+
 
