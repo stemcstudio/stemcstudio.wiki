@@ -29,7 +29,7 @@ You may verify that your application has been prepared correctly by changing the
 We are now ready to create the HTML that will embed your application in your web page or LMS. The HTML incantation that you will need looks something like the following, and may be copied as a starting point:
 
 ```html
-    <iframe id='my-app' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-ID-HERE" frameborder="0"></iframe>
+    <iframe id='my-frame' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-ID-HERE" frameborder="0"></iframe>
 ```
 
 ### Customization and Explanation of the `iframe` HTML tag.
@@ -44,10 +44,65 @@ After you have performed these steps, your application should be running in your
 
 ## Sending a message from the application to the Web Page
 
+We choose to first send a message from your application to the hosting web page because bi-directional communication cannot happen until your application is completely loaded and therefore ready to receive messages. To simplify the application end of sending and receiving messages, a small library has been created - `stemcstudio-tunnel`. Using the "Project Settings" button, make sure that the `stemcstudio-tunnel` library is selected (choose the highest version number available).
 
+Now open up a TypeScript file in your application where you would like to perform communication and add the following import statement:
+
+```typescript
+import { tunnel } from 'stemcstudio-tunnel'
+```
+
+You may now send a message to the hosting page to signify that your application is ready to communicate. The exact content of the message that you send is up to you, but the following example is a reasonable starting point:
+
+```typescript
+tunnel.postMessage({ type: 'ready' })
+```  
+
+Run your application so that the executable form has been prepared and upload it to GitHub to patch the existing Gist.
+We will test this ready message in the following step.
 
 ## Receiving the message in the Web Page
+
+Now add the following `<script>` tag after your <iframe> tag and give it the content shown.
+
+```html
+<iframe id='my-frame' ...></iframe>
+<script id='my-script'>
+window.addEventListener('message', function (event) {
+    console.log(`Host receiving ${JSON.stringify(event.data)}`)
+    if (event.data.type === 'ready') {
+       // We can now send messages to the application.
+    }
+});
+</script>
+```
+
+If you run your hosting web page now, you should see a message in the browser console:
+
+```text
+Host receiving {"type":"ready","frame":"..."}
+```
+Aside from the `frame` property, this is precisely the message that you sent from your application. 
+
 ## Sending a message from the Web Page to the application
+
+Sending a message to the application requires that we first access the HTMLIFrameElement instance, get its content window, and then post a message to that content window. Modify the JavaScript in the host page `<script>` tag that you just added to perform these tasks:
+
+```html
+<iframe id='my-frame' ...></iframe>
+<script id='my-script'>
+const frame = document.getElementById('my-frame') // corresponds to id on iframe tag.
+const app = frame.contentWindow
+window.addEventListener('message', function (event) {
+    console.log(`Host receiving ${JSON.stringify(event.data)}`)
+    if (event.data.type === 'ready') {
+       // We can now send messages to the application.
+       app.postMessage({type: 'someType'}, '*') // must supply '*' for the target.
+    }
+})
+</script>
+```
+
 ## Receiving the message in the application
 
 # Solution Details
