@@ -215,7 +215,7 @@ These could be used as follows:
 ```
 ### Tip 2: Useful styles for embedded applications.
 
-The following styles are often useful in your application. The default margin for the body element often puts 8px around your content. This may not be what you want. In addition, you may be embedding applications with a fixed size and don't want scrollbars to appear randomly. Using the `overflow` CSS property set to `hidden` can solve that problem.
+The following styles are often useful in your embedded application. The default margin for the body element often puts 8px around your content. This may not be what you want. The `margin` CSS property in this example sets all margins to zero. In addition, you may be embedding applications with a fixed size and don't want scrollbars to appear randomly. Using the `overflow` CSS property set to `hidden` can solve that problem.
 
 ```css
 body {
