@@ -64,7 +64,13 @@ But the additional layer of Python to JavaScript conversion had a downside. The 
 
 In 2012, another breakthrough happened. Microsoft released the language TypeScript, an enhancement to JavaScript for managing the complexity of large projects. Such a language would provide two benefits in the STEM arena. The first would be that TypeScript would allow for an Intelligent Development Environment (IDE), reducing the cognitive load for students and allowing them to focus on the STEM task at hand. A student would be able to use IDE features like context assist popups, hover-over documentation, and be alerted to syntax and semantic errors. In addition, TypeScript would execute as fast as JavaScript, making realistic simulations possible. Finally, TypeScript and JavaScript are mainstream languages of the web era.
 
-Around 2014, STEMCstudio was conceived. The vision had shifted to encompass the idea of a more general-purpose programming tool that would support the integration of computing into the STEM curriculum. Several features were added that were informed by software development best practices that also made sound pedagogical sense. In particlular, multiple file support, automated testing, source code management, search, and documentation. 
+Around 2014, STEMCstudio was conceived. The vision had shifted to encompass the idea of a more general-purpose programming tool that would support the integration of computing into the STEM curriculum. Several features were added that were informed by software development best practices that also made sound pedagogical sense. In particlular, multiple file support, automated testing, source code management, search, and documentation.
+
+Between 2015 and 2019, STEMCstudio development continued by adding features that reduced the friction when creating and evolving applications in STEMCstudio. The philosophy is to make the use of the development environment as simple as using a pencil; and like the pencil, the student or educator is not even aware of it. These features included refactoring to rename symbols and files, navigation to symbol definitions and to type definitions, and the ability to find where a symbol is used. The collaboration feature was improved by the addition of a chat capability. Other features added include an Embedding Builder, Editor Preferences, and the ability to customize the workspace appearance.  
+
+In 2020, STEMCstudio was presented at the 1st annual JSXGraph conference. This began a collaboration to streamline the use of STEMCstudio for authoring Learning Management System (Moodle) questions. This was a surprising development as STEMCstudio had been conceived for students and educators to used in a more Project Based Learning mode. The collaboration resulted in two workflows for authoring questions; one is specific to JSXGraph and the other is completely general and can be used to author any type of interactive question. A STEMCviewer was also created that loads completed applications rapidly.
+
+Architecturally, STEMCstudio has become a hybrid AngularJS/Angular application built using the Angular CLI and in a @nrwl mono-repository. This positions STEMCstudio in 2021 for a full conversion to Angular, giving a more elegant user experience, and better performance.   
 
 ## Web Application Development Paradigm
 
@@ -72,7 +78,7 @@ STEMCstudio is a general-purpose, browser-based, programming environment optimiz
 
 ## Design Philosophy
 
-STEMCstudio is designed to provide the extensibility and flexibility required by an expert while at the same time being approachable for a novice programmer. Adherance to modern web-development standards for languages, editing, source code management, and collaboration, results in an environment that is familiar to any professional web developer and allows skills to be transferred into commercial and research settings.
+STEMCstudio is designed to provide the extensibility and flexibility required by an expert while at the same time being approachable for a novice programmer. Adherence to modern web-development standards for languages, editing, source code management, and collaboration, results in an environment that is familiar to any professional web developer and allows skills to be transferred into commercial and research settings.
 
 ## Languages
 
