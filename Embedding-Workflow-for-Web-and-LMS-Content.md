@@ -123,7 +123,7 @@ Behind the scenes, STEMCstudio creates and executable version of your source cod
 
 # Tips and Tricks
 
-## Message Structure
+## Tip 1: Message Structure
 
 When sending and receiving messages, it is desirable to have STEMCstudio assist the author with ensuring that the message structure is correct. One way to do this is to define the message structure using a TypeScript `interface`, and then use the type as a parameter in the `Tunnel.postMessage` and `Tunnel.subscribe` methods. You can then use type-guard functions when receiving messages to check their structure.
 
@@ -213,7 +213,16 @@ These could be used as follows:
         }
     })
 ```
+### Tip 2: Useful styles for embedded applications.
 
+The following styles are often useful in your application. The default margin for the body element often puts 8px around your content. This may not be what you want. In addition, you may be embedding applications with a fixed size and don't want scrollbars to appear randomly. Using the `overflow` CSS property set to `hidden` can solve that problem.
+
+```css
+body {
+    margin: 0;
+    overflow: hidden;
+}
+```
 # An Iterative Workflow entirely in STEMCstudio
 
 Finally, you may set up a workflow within a single STEMCstudio project that allows you to develop the entire solution in an environment that simulates your web page, and only copy your iframe and script code at the end. To do this, add another HTML file to your STEMCstudio project e.g. `webpage.html`, and give it content that simulates your real host page. For example, the following code simulates the situation of an application embedded in a Moodle formulas question:
@@ -227,18 +236,8 @@ Finally, you may set up a workflow within a single STEMCstudio project that allo
 </head>
 
 <body>
-    <input type='button' id='start' value='Start' />
-    <input type='button' id='stop' value='Stop' />
-    <input type='button' id='step' value='Step' />
-    <input type='button' id='clear' value='Clear' />
-    <input type='button' id='reset' value='Reset' />
     <iframe id='foobar' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-HERE" frameborder="0"></iframe>
     <script id='my-script'>
-        const btnStart = document.getElementById('start')
-        const btnStop = document.getElementById('stop')
-        const btnStep = document.getElementById('step')
-        const btnClear = document.getElementById('clear')
-        const btnReset = document.getElementById('reset')
         const frame = document.getElementById('foobar')
         const script = document.getElementById('my-script')
         const app = frame.contentWindow
@@ -264,26 +263,6 @@ Finally, you may set up a workflow within a single STEMCstudio project that allo
                })
             }
         });
-        
-        btnStart.addEventListener('click', function(){
-            app.postMessage({type: 'click', id:'start'}, '*');
-        })
-        
-        btnStop.addEventListener('click', function(){
-            app.postMessage({type: 'click', id:'stop'}, '*');
-        })
-        
-        btnStep.addEventListener('click', function(){
-            app.postMessage({type: 'click', id:'step'}, '*');
-        })
-
-        btnClear.addEventListener('click', function(){
-            app.postMessage({type: 'click', id:'clear'}, '*');
-        })
-
-        btnReset.addEventListener('click', function(){
-            app.postMessage({type: 'click', id:'reset'}, '*');
-        })
     </script>
     <div class='formulaspart'>
         <label>Input 0:</label>
@@ -295,4 +274,3 @@ Finally, you may set up a workflow within a single STEMCstudio project that allo
 
 </html>
 ```
-
