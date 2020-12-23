@@ -105,6 +105,16 @@ window.addEventListener('message', function (event) {
 
 ## Receiving the message in the application
 
+To set up a listener for messages from the host page, we use the `stemcstudio-tunnel` library again and subscribe to the messages from the tunnel. Add the following code to your application TypeScript file:
+
+```TypeScript
+tunnel.subscribe(function(event) {
+   console.log(`Program receiving ${JSON.stringify(event.data)}`)
+})
+```
+
+Once again, run your program in STEMCstudio and then upload it to GitHub. If you now refresh the host web page containing your embedded application, you should see both messages being logged in each directions. Congratulations! You have set up bi-directional communication between your STEMCstudio application and the hosting web page.
+
 # Solution Details
 
 ## The Prepared Application
