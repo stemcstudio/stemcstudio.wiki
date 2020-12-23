@@ -217,3 +217,84 @@ These could be used as follows:
 ```
 
 # An Iterative Workflow entirely in STEMCstudio
+
+Finally, you may set up a workflow within a single STEMCstudio project that allows you to develop the entire solution in an environment that simulates your web page, and only copy your iframe and script code at the end. To do this, add another HTML file to your STEMCstudio project e.g. `webpage.html`, and give it content that simulates your real host page. For example, the following code simulates the situation of an application embedded in a Moodle formulas question:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="webpage.css">
+</head>
+
+<body>
+    <input type='button' id='start' value='Start' />
+    <input type='button' id='stop' value='Stop' />
+    <input type='button' id='step' value='Step' />
+    <input type='button' id='clear' value='Clear' />
+    <input type='button' id='reset' value='Reset' />
+    <iframe id='foobar' width="400" height="400" src="https://stemcviewer.com/gists/YOUR-GIST-HERE" frameborder="0"></iframe>
+    <script id='my-script'>
+        const btnStart = document.getElementById('start')
+        const btnStop = document.getElementById('stop')
+        const btnStep = document.getElementById('step')
+        const btnClear = document.getElementById('clear')
+        const btnReset = document.getElementById('reset')
+        const frame = document.getElementById('foobar')
+        const script = document.getElementById('my-script')
+        const app = frame.contentWindow
+        
+        window.addEventListener('message', function (event) {
+            console.log(`Moodle receiving ${JSON.stringify(event.data)}`)
+            if (event.data.type === 'ready') {
+                 app.postMessage({type: 'randomVar', name: 'a', value: 42}, '*')
+                 app.postMessage({type: 'randomVar', name: 'b', value: Math.PI}, '*')
+                 
+                 // We have to wait until now to "safely" get the formulas div element.  
+                 const formulas = script.nextElementSibling
+                 const inputs = formulas.querySelectorAll('input')
+                 inputs.forEach((input, key) => {
+                     input.addEventListener('input', () => {
+                        app.postMessage({type:'input', index: key, value: input.value}, '*')
+                    })
+                })
+                inputs.forEach((input, key) => {
+                    input.addEventListener('change', () => {
+                        app.postMessage({type:'change', index: key, value: input.value}, '*')
+                  })
+               })
+            }
+        });
+        
+        btnStart.addEventListener('click', function(){
+            app.postMessage({type: 'click', id:'start'}, '*');
+        })
+        
+        btnStop.addEventListener('click', function(){
+            app.postMessage({type: 'click', id:'stop'}, '*');
+        })
+        
+        btnStep.addEventListener('click', function(){
+            app.postMessage({type: 'click', id:'step'}, '*');
+        })
+
+        btnClear.addEventListener('click', function(){
+            app.postMessage({type: 'click', id:'clear'}, '*');
+        })
+
+        btnReset.addEventListener('click', function(){
+            app.postMessage({type: 'click', id:'reset'}, '*');
+        })
+    </script>
+    <div class='formulaspart'>
+        <label>Input 0:</label>
+        <input id='' type='text'><br/>
+        <label>Input 1:</label>
+        <input type='text'><br/>
+    </div>
+</body>
+
+</html>
+```
+
