@@ -8,7 +8,7 @@ Fortunately, the tasks to achieve this goal are quite simple, and are described 
 
 # Approach
 
-Our approach will be to provide an overview of the solution. Then we will describe the parts that go into the final solution, in stages, and in the order in which you will probably want to tackle them. This approach will result in something that works at the end of each stage and demonstrates the full end-to-end solution with the simplest possible use case. We'll also cover what is going on behind the scenes for those that want achieve mastery and more confidence in improvising new solutions and debugging problems.
+Our approach will be to provide an overview of the solution. Then we will describe the parts that go into the final solution, in stages, and in the order in which you will probably want to tackle them. This approach will result in something that works at the end of each stage and demonstrates the full end-to-end solution with the simplest possible use case. We'll also cover what is going on behind the scenes for those that want achieve mastery and more confidence in improvising new solutions and debugging problems. Finally, we'll provide some tips and tricks for using TypeScript's capabilities to ease message processing, and then suggest a streamlined workflow where you can develop the entire solution in an iterative fashion inside STEMCstudio using a simulation of your hosting web page or LMS. 
 
 # Solution Overview
 
@@ -117,6 +117,103 @@ Once again, run your program in STEMCstudio and then upload it to GitHub. If you
 
 # Solution Details
 
-## The Prepared Application
+## The Executable (Prepared) Application
+
+In one of the earliest steps, we suggested that you first Launch your application in STEMCstudio and then Upload it to GitHub. Why? What does this do?
+
+Behind the scenes, STEMCstudio creates and executable version of your source code. For example, suppose that your application HTML file is called `index.html`. When you Launch your application, STEMCstudio adds a new file to the project, `generated.index.html`. You can see this file by checking the "Show Generated Programs" option in "Project Settings". It is this generated file that is loaded by the STEMCviewer; the STEMCviewer does not have to compile the source code into an executable program, and it does not have to support editing. This makes the loading of the running program much faster.
 
 # Tips and Tricks
+
+## Message Structure
+
+When sending and receiving messages, it is desirable to have STEMCstudio assist the author with ensuring that the message structure is correct. One way to do this is to define the message structure using a TypeScript `interface`, and then use the type as a parameter in the `Tunnel.postMessage` and `Tunnel.subscribe` methods. You can then use type-guard functions when receiving messages to check their structure.
+
+### Example of Sending a message from the application using a type-safe approach.
+
+First we write an interface that describes the structure of the data.
+
+```typescript
+interface MouseData {
+    type: 'mousedown'
+    row: number
+    column: number
+}
+```
+Then we use the interface to constrain the postMessage method call, requiring us to supply the correct message structure.
+
+```typescript
+ tunnel.postMessage<MouseData>({ type: 'mousedown', row, column })
+```
+
+### Example of receiving a message from the host web page using a type-safe approach.
+
+We could define the following interfaces and type-guard function for the data that we expect to receive in the application. In this example, the user is able to click buttons in the web page. A message is sent to the application indicating which button was clicked.
+
+```typescript
+ interface Typed {
+    type: string
+}
+
+function isTyped(data: unknown): data is Typed {
+    if (typeof data === 'object' && data !== null) {
+        return typeof data['type'] === 'string'
+    } else {
+        return false
+    }
+}
+
+interface Click extends Typed {
+    type: 'click'
+    id: 'start' | 'stop' | 'step' | 'clear' | 'reset'
+}
+
+function isClick(data: unknown): data is Click {
+    if (isTyped(data)) {
+        return data.type === 'click'
+    } else {
+        return false
+    }
+}
+```
+These could be used as follows:
+
+```typescript
+ tunnel.subscribe(function(event: MessageEvent<Typed>) {
+        console.log(`Program receiving ${JSON.stringify(event.data)}`)
+        if (isClick(event.data)) {
+            switch (event.data.id) {
+                case 'step': {
+                    setRunning(false)
+                    model.step()
+                    break
+                }
+                case 'start': {
+                    setRunning(true)
+                    break
+                }
+                case 'stop': {
+                    setRunning(false)
+                    break
+                }
+                case 'clear': {
+                    setRunning(false)
+                    model.clear()
+                    break
+                }
+                case 'reset': {
+                    setRunning(false)
+                    model.reset()
+                    break
+                }
+                default: {
+                    // Do nothing
+                }
+            }
+        } else {
+            console.warn(`Program receiving event.data=${JSON.stringify(event.data)} from event.origin=${event.origin}`)
+        }
+    })
+```
+
+# An Iterative Workflow entirely in STEMCstudio
