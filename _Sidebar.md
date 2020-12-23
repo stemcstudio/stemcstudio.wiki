@@ -12,8 +12,8 @@
 
 **STEMCstudio and Web Page or LMS Integration**
 
-* [Scripting Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Scripting-Workflow-for-Web-and-LMS)
-* [Embedding Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Embedding-Workflow-for-Web-and-LMS)
+* [Scripting Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Scripting-Workflow-for-Web-and-LMS-Content)
+* [Embedding Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Embedding-Workflow-for-Web-and-LMS-Content)
 
 **STEMCstudio Advanced**
 
