@@ -10,6 +10,11 @@
 * [Learning TypeScript](https://github.com/stemcstudio/stemcstudio/wiki/Learning-TypeScript)
 * [Features](https://github.com/stemcstudio/stemcstudio/wiki/STEMCstudio-Features)
 
+**STEMCstudio and Web Page or LMS Integration**
+
+* [Scripting Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Scripting-Workflow-for-Web-and-LMS)
+* [Embedding Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Embedding-Workflow-for-Web-and-LMS)
+
 **STEMCstudio Advanced**
 
 * [Workspace Errors](https://github.com/stemcstudio/stemcstudio/wiki/Workspace-Errors)
