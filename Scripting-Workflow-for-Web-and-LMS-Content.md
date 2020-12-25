@@ -290,5 +290,74 @@ From the inputs you will also see that we are importing a module called `./varia
 
 ```typescript
 // Global (random and not random) variables defined in Formulas question
-export const _t_ = 4 
-``` 
+export const _t_ = 4
+export const _x_ = 1 // {1, 2, 3} 
+```
+
+We have now provided examples for all the major files. So how does it work?
+
+If you select the `index.ts` file in the File Explorer, and then select the "Show Generated Code" menu item from the "Workspace Settings" menu, you will see something like the following:
+
+```javascript
+// ----------------------------------------------------------------------------
+// BEGIN GENERATED CONTENT
+// STEMCstudio - Educational Live TypeScript Coding in a GitHub Gist
+//               https://stemcstudio.com/gists/fbdec284a836668a825da5ce661e1058
+// description:  JSXGraph Moodle Question Formulas (Beginner)
+// keywords:     JSXGraph, Moodle, Formulas
+// generated:    2020-12-25T01:33:27.927Z
+// source:       index.ts
+// match:        ["_","_"]  e.g. _identifier_
+// escape:       ["{","}"]  e.g. {identifier}
+// owner:        stemcstudio
+// gist:         https://gist.github.com/stemcstudio/fbdec284a836668a825da5ce661e1058
+// created:      2020-11-25T20:31:44Z
+// updated:      2020-11-26T00:11:00Z
+// ----------------------------------------------------------------------------
+const t = ({t});
+// JavaScript code to create the construction.
+const jsxCode = function (question) {
+    // Import the initial y-coordinates of the four points from formulas
+    const [t1, t2, t3, t4] = question.getAllValues(t);
+    // Initialize the construction
+    const board = question.initBoard({
+        axis: true,
+        boundingbox: [-5, 5, 5, -5],
+        showCopyright: true,
+        showNavigation: true
+    });
+
+    // Your custom code here...
+
+    board.update();
+    // Whenever the construction is altered the values of the points are sent to formulas.
+    question.bindInput(0, () => { return /* some number here */; });
+    question.bindInput(1, () => { return /* some number here */; });
+};
+// Execute the JavaScript code.
+new JSXQuestion(BOARDID, jsxCode, true);
+// ----------------------------------------------------------------------------
+// END GENERATED CONTENT
+// ----------------------------------------------------------------------------
+```
+
+This code may be copied, without modification, into the content of the `<jsxgraph>` tag for your Moodle formulas question. `Ctrl-A` selects the entire file and `Ctrl-C` copies the contents to the clipboard.
+
+Notice several differences between the generated code and the source code:
+
+1. The generated code is JavaScript. All of the type annotations in the original TypeScript source code have been removed by the transpile process.
+2. The `import` statement for the module `./jsxmoodle` has been removed. The `BOARDID` and `JSXQuestion` will be global variables provided by the JSXGraph formulas plugin.
+3. The `import` statement for the module `./variables` has been removed, and the variables with the leading and trailing underscore pattern have been escaped using curly braces and parentheses. The escaped variables will be instantiated by the Moodle formulas plugin. The parenthesis have been added to prevent subtraction of negative variable values being interpreted as the decrement operator.
+4. A leading and trailing comment has been provided to both delimit your code and also to enable your future self to know the original STEMCstudio project that was used to develop the question.
+
+Finally, if you "Show Generated Code" for the `variables.ts` file you will see:
+
+```text
+// Global (random and not random) variables defined in Formulas question
+t = 4;
+x = {1, 2, 3};
+```
+
+This code is suitable to be copied into the random and global variables sections of the formulas question.
+
+For a complete working example, see the "JSXGraph Moodle Formulas" example.
