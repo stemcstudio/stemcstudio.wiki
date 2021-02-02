@@ -17,4 +17,5 @@ The approach to Gradebook interaction (submitting grades) is still being conside
 To register STEMCstudio with an LTI 1.3 compliant LMS, the tool URL is "https://stemcstudio.com/tool".
 
 Once the STEMCstudio tool is registered, you may create Activities and Resource Links using the Deep Linking capability.  
- 
+
+A video is planned to demonstrate the process for some common Learning Systems.
