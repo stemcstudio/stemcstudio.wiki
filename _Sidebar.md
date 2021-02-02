@@ -12,6 +12,7 @@
 
 **STEMCstudio and Web Page or LMS Integration**
 
+* [Learning Tools Interoperability 1.3](https://github.com/stemcstudio/stemcstudio/wiki/Learning-Tools-Interoperability-1-3)
 * [Scripting Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Scripting-Workflow-for-Web-and-LMS-Content)
 * [Embedding Workflow for Authoring Web and LMS Content](https://github.com/stemcstudio/stemcstudio/wiki/Embedding-Workflow-for-Web-and-LMS-Content)
 
