@@ -1,0 +1,18 @@
+STEMCstudio supports version 1.3 of the Learning Tools Interoperability standard for the following services:
+
+* Dynamic Registration
+* Deep Linking
+
+Dynamic Registration is an automated process for establishing secure communication parameters for the tool (STEMCstudio in this case) and platform (e.g. Moodle, Canvas, Blackboard, Sakai). Once registration is complete, the tool can be launched securely using the identity of the user logged into the LMS.
+
+Deep Linking allows Activities and Resources defined in the tool to be linked to the LMS with minimal manual configuration. The user interface of the tool itself is used to configure the link. In the case of STEMCstudio, this means selecting the project (Gist) and setting the parameters that determine how the workspace appears.
+
+Work is underway to support...
+
+* Assignmemts and Grades Service, and
+* Names and Roles Service.
+
+To register STEMCstudio with an LTI 1.3 compliant LMS, the tool URL is "https://stemcstudio.com/tool".
+
+Once the STEMCstudio tool is registered, you may create Activities and Resource Links using the Deep Linking capability.  
+ 
