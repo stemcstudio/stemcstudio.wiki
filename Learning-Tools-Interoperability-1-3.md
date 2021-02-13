@@ -53,7 +53,7 @@ async function createItem() {
     }
 }
 ```
-## ## Submit a Score (for a particular Gradebook Item)
+## Submit a Score (for a particular Gradebook Item)
 
 ```typescript
 async function submitScore() {
@@ -88,7 +88,7 @@ async function getResults() {
     }
 }
 ```
-# Return the Members of the Cohort.
+## Return the Members of the Cohort.
 
 ```typescript
 async function getMembers() {
@@ -102,7 +102,7 @@ async function getMembers() {
     }
 }
 ```
-# Example Program Startup.
+## Example Program Startup.
 
 ```typescript
 import { gradebook, Item, cohort, Score, user } from 'stemcstudio-tunnel'
@@ -127,7 +127,7 @@ async function ready() {
 DomReady.ready(ready)
 ```
 
-API Documentation
+## API Documentation
 
 https://geometryzen.github.io/stemcstudio-tunnel
 
@@ -164,11 +164,41 @@ The card will be displayed again.
 
 You will be presented with a page that allows you to configure the appearance of the resource, and preview the results. It is best to think of the configuration in terms of selecting one of four modes followed by fine tuning.
 
-| Mode                   | Graded | Coding |
-| :---                   | :---   | :---   |
-| Exploration            |  Off   |  Off   |
-| Project Based Learning |  Off   |  On    |
-| Quiz                   |  On    |  Off   |
-| Graded Coding Exercise |  On    |  On    |
+| Mode                   | Graded | Coding | Description                                                                               |
+| :---                   | :---   | :---   | :---                                                                                      |
+| Exploration            |  Off   |  Off   | Student observes and interacts with a demonstration written by the Instructor.            |
+| Project Based Learning |  Off   |  On    | Student codes their own STEMCstudio project.                                              |
+| Quiz                   |  On    |  Off   | Student observes and interacts with a program and provides answers which are graded.      |
+| Graded Coding Exercise |  On    |  On    | Student writes portions of code. Automated testing creates a score that may be submitted. |
 
-A video is planned to demonstrate the process for some common Learning Systems.
+Once the _Graded_ and _Coding_ options have been selected, fine tune the output using the remaining options. Note that changing the _Graded_ and _Coding_ options will reset the remaining options to reasonable defaults.
+
+* When satisfied with the output, click the OK button to create the resource link.
+* Login as a Student to Test the resource link.  
+
+A video is planned to demonstrate the process for some common Learning Systems, and to provide application code examples.
+
+## How it Works
+
+The following conceptual model of how the system works may be useful in achieving optimal results:
+
+When a resource link is created, a _Student copy_ (stored in a STEMCstudio database) is made of the _Instructor code_ (stored in GitHub). This separation enables portions of the _Instructor code_ to be redacted in the _Student copy_ for coding exercises, and also makes it impossible for the student to find the _Instructor code_ based on the Gist identifier (which is no longer visible). Note that the identifier for a Gist can be used to display even a _Secret_ Gist (Security by Obscurity), so the Gist identifier must be protected. When the student begins the activity, the code is downloaded from the _Student copy_.
+
+If an Instructor updates a Gist then existing resources are not affected. However, if the Instructor creates new links with a Gist that already is used in resource links, the _Student copy_ will be updated and all existing links will be affected. If an instructor wishes to create derivative resources then it is advised to copy an existing Gist to a new project, thereby causing it to be saved as a new Gist and, ultimately, a new resource.
+
+The Student copy is stored with a reference back to the Gist that created it but this information is not returned when the student opens the resource link. Having the Gist identifier in the Student copy allows an Instructor to search for the Student copy using the Gist identifier.
+
+## Code Redaction
+
+This is achieved by surrounding the block to be redacted with appropriate comments:
+
+```typescript
+// BEGIN SOLUTION
+// END SOLUTION
+```
+
+All code between these comments will be removed from the Student copy before the Student copy is saved. Thus, the instructor solution only exists in the original GitHub Gist code.
+
+## File Hiding
+
+Files may be hidden from the student by using the `hidden.` prefix. e.g `hidden.foo.ts` or `hidden.foo.spec.ts`.    
