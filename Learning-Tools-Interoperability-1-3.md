@@ -1,3 +1,5 @@
+# Overview
+
 STEMCstudio supports version 1.3 of the Learning Tools Interoperability (LTI) standard (IMS Global) for the following services:
 
 * Dynamic Registration,
@@ -9,6 +11,8 @@ STEMCstudio supports version 1.3 of the Learning Tools Interoperability (LTI) st
 
 **Deep Linking** allows Activities and Resources defined in the tool to be linked to the LMS with minimal manual configuration. The user interface of the tool itself is used to configure the link. In the case of STEMCstudio, this means selecting the project (Gist) and setting the parameters that determine how the workspace appears.
 
+# Application Programming Interface
+
 STEMCstudio provides an Application Programming Interface (API) that allows you to access the following LTI services:
 
 * Assignments and Grades Service, and
@@ -16,9 +20,13 @@ STEMCstudio provides an Application Programming Interface (API) that allows you 
 
 Interaction with these services from your STEMCstudio application happens through the 'stemcstudio-tunnel' package. This package provides abstractions that represent the Gradebook, the User, and the Cohort defined by the users' registration in a course. For example, following the selection of `stemcstudio-tunnel` as a dependency, the following import makes these services available as objects:
 
+## Importing the stemcstudio-tunnel package
+
 ```typescript
 import { gradebook, cohort, user } from 'stemcstudio-tunnel'
 ```
+
+## Return the Gradebook Items (for the current resource link).
 
 ```typescript
 async function getItems() {
@@ -29,6 +37,8 @@ async function getItems() {
     }
 }
 ```
+
+## Create a Gradebook Item (for the current resource link).
 
 ```typescript
 async function createItem() {
@@ -43,6 +53,7 @@ async function createItem() {
     }
 }
 ```
+## ## Submit a Score (for a particular Gradebook Item)
 
 ```typescript
 async function submitScore() {
@@ -68,6 +79,8 @@ async function submitScore() {
 }
 ```
 
+## Return the Results for a specified Gradebook Item.
+
 ```typescript
 async function getResults() {
     if (gradebookItems.length > 0) {
@@ -75,6 +88,7 @@ async function getResults() {
     }
 }
 ```
+# Return the Members of the Cohort.
 
 ```typescript
 async function getMembers() {
@@ -88,6 +102,7 @@ async function getMembers() {
     }
 }
 ```
+# Example Program Startup.
 
 ```typescript
 import { gradebook, Item, cohort, Score, user } from 'stemcstudio-tunnel'
@@ -116,8 +131,43 @@ API Documentation
 
 https://geometryzen.github.io/stemcstudio-tunnel
 
-To register STEMCstudio with an LTI 1.3 compliant LMS, the tool URL is "https://stemcstudio.com/tool". For example, in Moodle, STEMCstudio is added to the LMS using the "Add LTI Advantage" button in the Manage tools section. The only manual step is to show the tool in the activity chooser as a preconfigured tool.
+To register STEMCstudio with an LTI 1.3 compliant LMS, the tool URL is "https://stemcstudio.com/tool". For example, in Moodle, STEMCstudio is added to the LMS using the "Add LTI Advantage" button in the Manage tools section. The only manual step is to show the tool in the activity chooser and as a preconfigured tool.
 
-Once the STEMCstudio tool is registered (and activated), you may create Activities and Resource Links using the Deep Linking capability.  
+Once the STEMCstudio tool is registered (and activated), you may create Activities and Resource Links using the Deep Linking capability.
+
+## How to (dynamically) register STEMCstudio with Moodle
+
+* Login as administrator.
+* Select "Site administartion"
+* Under the _Plugins_ tab, select Activity modules > External tool > Manage tools
+* In the _Add tool_ group, enter `https://stemcstudio.com/tool`.
+* Click the _Add LTI Advantage_ button.
+
+A card for the tool will display with the STEMCstudio name and icon.
+
+* Click the cogwheel on the card to edit it.
+* From the _Tool configuration usage_, select _Show in activity chooser and as a preconfigured tool_.
+* Save changes
+
+The card will be displayed again.
+
+* Click the _Activate_ button.
+
+## How to add an Activity or Resource from STEMCstudio in a course in Moodle.
+
+* Pick a course.
+* Ensure editing is turned on.
+* Under the desired section, click the _Add an activity or resource_ link.
+* Click the STEMCstudio icon.
+* Under the _General_ section of the resource, click the _Select content_ button.
+* Pick a project from one of those shown using the _Link_ button. If your desired project is not visible, you may Sign in to GitHub and download it to Local Storage. Return to the Home Page to select the project by pressing the _Link_ button.
+
+You will be presented with a page that allows you to configure the appearance of the resource, and preview the results. It is best to think of the configuration in terms of selecting one of four modes followed by fine tuning.
+
+| Mode                   | Graded | Coding |
+| Exploration            |  Off   |  Off   |
+| Project Based Learning |  Off   |  On    |
+| Quiz                   |  On    |  Off   |
+| Graded Coding Exercise |  On    |  On    |
 
 A video is planned to demonstrate the process for some common Learning Systems.
