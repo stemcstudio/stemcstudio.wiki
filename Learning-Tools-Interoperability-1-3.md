@@ -165,6 +165,7 @@ The card will be displayed again.
 You will be presented with a page that allows you to configure the appearance of the resource, and preview the results. It is best to think of the configuration in terms of selecting one of four modes followed by fine tuning.
 
 | Mode                   | Graded | Coding |
+| :---                   | :---   | :---   |
 | Exploration            |  Off   |  Off   |
 | Project Based Learning |  Off   |  On    |
 | Quiz                   |  On    |  Off   |
