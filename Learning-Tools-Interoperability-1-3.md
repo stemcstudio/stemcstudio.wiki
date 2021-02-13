@@ -58,7 +58,14 @@ async function createItem() {
 ```typescript
 async function submitScore() {
     try {
-        const comment = await user.prompt({ title: 'Submit Score', message: 'Please add a comment.', text: 'This is outstanding work!', label: 'comment', hint: "" })
+        const comment = await user.prompt(
+            { 
+                title: 'Submit Score',
+                message: 'Please add a comment.',
+                text: 'This is outstanding work!',
+                label: 'comment',
+                hint: ""
+            })
         if (gradebookItems.length > 0) {
             const score: Score = {
                 scoreGiven: Math.random(),
