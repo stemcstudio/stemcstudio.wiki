@@ -4,6 +4,8 @@ Welcome to the STEMCstudio wiki!
 
 This is the official documentation for https://www.stemcstudio.com
 
+*NOTE: (Oct 3, 2022): This Wiki will soon be replaced by a more up-to-date book. For now you would be advised to use the examples and programs found through the STEMCarXiv as the most reliable sources.*
+
 ## STEMCstudio vision
 
 Expressing and clarifying mathematical and physical ideas through computational modeling.
